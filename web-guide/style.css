@@ -108,6 +108,7 @@ body {
 }
 
 .card {
+  min-width: 0;
   background: linear-gradient(170deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.015));
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -152,6 +153,7 @@ body {
 .decision {
   display: grid;
   gap: 12px;
+  align-content: start;
 }
 
 .decision-head {
@@ -205,7 +207,7 @@ h1 {
 
 .goal-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(120px, 1fr));
+  grid-template-columns: repeat(3, minmax(120px, 1fr));
   gap: 10px;
 }
 
@@ -399,7 +401,7 @@ h1 {
   border-radius: 14px;
   background: #101010;
   min-height: 320px;
-  max-height: 620px;
+  max-height: 80vh;
   overflow: auto;
   padding: 16px;
   color: #f4f4f4;
@@ -417,6 +419,88 @@ h1 {
 
 .markdown-view a {
   color: var(--accent-soft);
+}
+
+.markdown-view p,
+.markdown-view ul,
+.markdown-view ol,
+.markdown-view pre,
+.markdown-view blockquote,
+.markdown-view details,
+.markdown-view .table-wrap {
+  margin: 0 0 14px;
+}
+
+.markdown-view li {
+  margin: 4px 0;
+}
+
+.markdown-view img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+
+.markdown-view .table-wrap {
+  overflow-x: auto;
+}
+
+.markdown-view table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+}
+
+.markdown-view th,
+.markdown-view td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.markdown-view th {
+  background: var(--surface-2);
+}
+
+.markdown-view code {
+  font-family: "Space Mono", monospace;
+  font-size: 0.88em;
+  background: var(--surface-2);
+  border-radius: 5px;
+  padding: 2px 5px;
+  overflow-wrap: anywhere;
+}
+
+.markdown-view pre {
+  background: #050505;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  overflow-x: auto;
+}
+
+.markdown-view pre code {
+  background: none;
+  padding: 0;
+  overflow-wrap: normal;
+}
+
+.markdown-view blockquote {
+  border-left: 3px solid var(--accent);
+  background: rgba(255, 95, 31, 0.08);
+  border-radius: 0 10px 10px 0;
+  padding: 10px 14px;
+}
+
+.markdown-view blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown-view summary {
+  cursor: pointer;
+  font-weight: 700;
 }
 
 .linkish {
@@ -474,6 +558,10 @@ h1 {
 
   .route-tools {
     flex-direction: column;
+  }
+
+  .step-actions {
+    flex-wrap: wrap;
   }
 }
 

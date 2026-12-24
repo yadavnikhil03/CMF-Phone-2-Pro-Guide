@@ -1,31 +1,16 @@
-# Dexopt Optimization
+# Slow Apps: App Optimisation
 
-## What is Dexopt?
+Nothing OS 4.0 and newer has a built-in tool for this. You don't need a computer or root.
 
-Dexopt is a system optimization process that optimizes DEX (Dalvik Executable) files. Running dexopt commands can fix microlags and slow app opening speed, especially after dirty flashing ROMs or on stock OS.
+1. Open **Settings > Apps > App optimisation**.
+2. Start the optimisation and let it finish.
 
-## Useful Dexopt Commands
+Nothing's release notes say it improves app startup speed after a system upgrade.
 
-Run these commands in Termux/ADB and wait until it says "Success".
+**Don't see it?** Check your version. You need Nothing OS 4.0 (`B4.0-251218-2326`) or newer: [Update Your Phone](ota-sideload.md).
 
-### Non-Rooted Users
+**Phone warm or slow right after an update?** Nothing says this is temporary and returns to normal.
 
-```
-adb shell cmd package compile -m speed -f -a
-adb shell cmd package bg-dexopt-job
-```
+---
 
-### Rooted Users
-
-```
-su -c cmd package compile -m speed -f -a
-su -c "cmd package bg-dexopt-job"
-```
-
-**Note:** For rooted users in Termux, write the command with quotes (`" "`) as shown above.
-
-## When to Use
-
-- After dirty flashing ROMs
-- On stock OS if experiencing performance issues
-- When experiencing lag or slow app opening speeds
+Source: [Nothing Archive - Changelog B4.0-251218-2326](https://nothingarchive.tech/docs/changelogs/galaga/Galaga-B4.0-251218-2326).

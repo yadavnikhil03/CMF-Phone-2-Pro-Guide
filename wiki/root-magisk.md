@@ -1,127 +1,39 @@
-# Root with Magisk (Focused Guide)
+# Root with Magisk (Short Version)
 
-This page is a Magisk-only path for CMF Phone 2 Pro.
+This is a checklist. For the warnings and other root apps, read the [full rooting guide](rooting.md).
 
-If you want KSU/KSUN options too, use the full guide:
-- [Complete Rooting Guide](rooting.md)
+- [ ] The bootloader is [unlocked](unlock.md) and [ADB works](tools.md).
+- [ ] I have `init_boot.img` from **exactly** my build: [Download and Extract](firmware-download.md).
 
----
+1. Copy the image to the phone:
 
-## Prerequisites
+   ```bash
+   adb push init_boot.img /sdcard/Download/
+   ```
 
-- Unlocked bootloader
-- USB debugging enabled
-- Platform tools installed
-- Exact matching stock boot archive for your current build
+2. Install the latest [Magisk](https://github.com/topjohnwu/Magisk/releases) APK on the phone.
+3. In Magisk, tap **Install > Select and Patch a File** and choose `init_boot.img`.
+4. Copy the new `magisk_patched-XXXXX.img` to the computer.
+5. Flash it, using its real name:
 
-Reference pages:
-- [Bootloader Unlock](unlock.md)
-- [Drivers and Tools](tools.md)
+   ```bash
+   adb reboot bootloader
+   fastboot flash init_boot magisk_patched-XXXXX.img
+   fastboot reboot
+   ```
 
----
+6. Open Magisk and check that it is installed.
+7. [Back up your important partitions](backup-restore.md#partition-backup-after-root).
 
-## Step 1: Confirm Current Build
-
-On phone:
-- Settings > About phone > tap device banner
-- Note full build number
-
-You must use image files from this exact build.
-
----
-
-## Step 2: Download and Extract Boot Image
-
-1. Open Nothing Archive releases
-2. Find your exact build for CMF Phone 2 Pro (Galaga)
-3. Download `*-image-boot.img.7z`
-4. Extract and locate:
-	- `init_boot.img` (preferred)
-	- `boot.img` (use only if init_boot is unavailable)
-
----
-
-## Step 3: Push Image to Device
-
-If using init_boot:
-
-```bash
-adb push init_boot.img /sdcard/Download/
-```
-
-If using boot.img:
-
-```bash
-adb push boot.img /sdcard/Download/
-```
-
----
-
-## Step 4: Patch with Magisk App
-
-1. Install latest Magisk APK
-2. Open Magisk > Install > Select and Patch a File
-3. Select transferred image from Downloads
-4. Wait for patched image output:
-	- Example: `magisk_patched-XXXXX.img`
-
-Copy patched image back to PC.
-
----
-
-## Step 5: Flash Patched Image
-
-Reboot to bootloader:
-
-```bash
-adb reboot bootloader
-```
-
-Flash patched image:
-
-```bash
-fastboot flash init_boot magisk_patched-XXXXX.img
-```
-
-If you are using boot partition method:
-
-```bash
-fastboot flash boot magisk_patched-XXXXX.img
-```
-
-Reboot:
-
-```bash
-fastboot reboot
-```
-
----
-
-## Step 6: Verify Root
-
-1. Open Magisk app
-2. Confirm root state is active
-3. Optionally test root using a trusted checker app
-
----
-
-## Rollback (Unroot)
-
-If needed, flash original stock image:
+**To undo it, or if the phone bootloops,** flash the original image in bootloader mode:
 
 ```bash
 fastboot flash init_boot init_boot.img
 fastboot reboot
 ```
 
-Or use `boot.img` rollback if that was your root target.
+**Before every system update:** [undo root first](ota-sideload.md#rooted-phones-undo-changes-first).
 
 ---
 
-## OTA Note
-
-For rooted devices, OTA updates may fail until stock partitions are restored.
-
-Use:
-- [OTA Sideloading Guide](ota-sideload.md)
-
+Source: [Nothing Archive - Rooting](https://nothingarchive.tech/docs/guides#rooting).

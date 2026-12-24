@@ -1,146 +1,77 @@
-# Troubleshooting Guide
+# Troubleshooting
 
-This page is the quick-fix index for the most common CMF Phone 2 Pro modding issues.
+## Start here: 3 steps for most problems
 
-Use it together with the main operation guides.
+1. **Update.** Many known problems were fixed in an update. See the table below, then [Update Your Phone](ota-sideload.md).
+2. **Test.** Think a part is faulty? Dial `*#*#0#*#*` to [test the hardware](dialer-codes.md).
+3. **Ask.** Still there? [Contact support](support-and-repair.md). `*#*#569#*#*` opens Nothing's Feedback / Log tool.
 
----
+## Was my problem fixed in an update?
 
-## 1. Device Not Detected in ADB
+These come from Nothing's release notes for this phone. If your build is **older** than the one shown, update first.
 
-Symptoms:
-- `adb devices` shows no device
-- device appears as `unauthorized`
+| Problem | Addressed in build |
+| :--- | :--- |
+| **Battery, heat and charging** | |
+| Slow charging in some cases | `V3.2-250526-1427` |
+| Won't charge by cable in some cars | `B4.1-260415-1710` |
+| Battery use during WhatsApp video calls | `V3.2-250903-2153` |
+| Hot while using the camera in WhatsApp | `V3.2-250903-2153` |
+| **Calls, network and Bluetooth** | |
+| Noise during calls (very rare) | `V3.2-250616-1258` |
+| Wi-Fi switches to a weaker network | `B4.0-260108-1654` |
+| Earphone mic stops after reconnecting, on a WhatsApp call while playing PUBG | `B4.0-260108-1654` |
+| No call audio when switching headphones | `B4.0-260226-1122` |
+| No headphone sound after resetting the sample rate with LHDC or LDAC | `B4.0-260226-1122` |
+| Can't change hotspot "Speed and compatibility" | `B4.0-260226-1122` |
+| Bluetooth transfers or reliability | `B4.1-260928-1137`, `B4.1-261028-1604` |
+| **Screen, lock screen and notifications** | |
+| Late notifications in a few apps | `V3.2-250715-1813` |
+| Notifications crash unexpectedly | `B4.1-260812-1729` |
+| Pattern unlock or lock screen unstable | `V3.2-250616-1258`, `B4.1-260812-1729` |
+| Always On Display unstable | `V3.2-250526-1427` |
+| Display errors in notifications or Quick Settings | `B4.1-260415-1710` |
+| Auto Shazam widget ignores taps on the lock screen | `B4.0-260108-1654` |
+| **Camera and gallery** | |
+| Night photos too warm or grey | `V3.2-250526-1427` |
+| Black screen when importing camera presets | `V3.2-250526-1427` |
+| Noisy telephoto photos (very rare) | `V3.2-250616-1258` |
+| Purple edges in backlit portraits | `V3.2-250715-1813` |
+| Expert mode presets return to the wrong zoom | `B4.0-260226-1122` |
+| Videos stutter in Gallery | `V3.2-250526-1427` |
+| **Other** | |
+| NFC cards sometimes not read | `V3.2-250526-1427`, `V3.2-250715-1813` |
 
-Fixes:
-1. Reconnect cable and change USB port
-2. Re-enable USB debugging in Developer options
-3. Accept USB debugging RSA prompt on phone
-4. Restart ADB server:
+Full list: [Updates and Fixes](updates.md).
 
-```bash
-adb kill-server
-adb start-server
-adb devices
-```
+## Updates
 
-5. Reinstall USB driver if on Windows
+| Problem | Fix |
+| :--- | :--- |
+| The update hasn't arrived | [Install it yourself](ota-sideload.md), no computer needed |
+| `*#*#682#*#*` does nothing | You may have the Nothing Beta Updater app. Open **Settings > System > Update to Beta version** |
+| The updater can't see the file, or shows "unknown error" | Tap **Browse** and choose the file yourself |
+| The update fails on a rooted phone | [Undo your changes first](ota-sideload.md#rooted-phones-undo-changes-first) |
+| Warm phone or faster battery drain just after updating | Nothing's notes say this is temporary |
 
----
+## Phone won't start
 
-## 2. Device Not Detected in Fastboot
+| Situation | Fix |
+| :--- | :--- |
+| It began right after rooting | [Put back the stock `init_boot`](recovery.md#bootloop-after-rooting) |
+| It began after flashing, and the bootloader is unlocked | [Flash stock firmware](stock-rom.md) |
+| You never modified it, or the bootloader is locked | [Support and Repair](support-and-repair.md) |
 
-Symptoms:
-- `fastboot devices` shows nothing
+## Computer and flashing
 
-Fixes:
-1. Confirm phone is in bootloader mode
-2. Reinstall USB bootloader driver
-3. Try another cable/port
-4. Verify Device Manager shows Android Bootloader Interface
-
----
-
-## 3. Unlock Command Fails
-
-Error pattern:
-- `FAILED (remote: unlock not allowed)`
-
-Fixes:
-1. Reboot to Android
-2. Enable OEM unlocking again
-3. Reboot bootloader and retry
-
-Reference:
-- [Bootloader Unlock](unlock.md)
-
----
-
-## 4. Bootloop After Root Flash
-
-Likely causes:
-- Wrong image for build
-- Wrong partition target (boot vs init_boot)
-
-Fix path:
-1. Boot to bootloader
-2. Flash original stock image from exact build
-3. Reboot and confirm normal boot
-
-Reference:
-- [Rooting](rooting.md)
-- [Root with Magisk](root-magisk.md)
-
----
-
-## 5. OTA Update Fails on Rooted Device
-
-Error pattern:
-- update refuses to install
-- error 20 or similar partition mismatch failures
-
-Fix path:
-1. Restore stock partitions for current build
-2. Retry updater or sideload path
-3. Re-root only after update completes
-
-Reference:
-- [OTA Sideloading](ota-sideload.md)
+| Problem | Fix |
+| :--- | :--- |
+| Computer doesn't see the phone | [Set up your computer](tools.md#not-detected) |
+| Firmware won't extract | [Extraction problems](firmware-download.md#something-went-wrong) |
+| Flashing stopped with an error | **Don't restart into the system.** [What to do](stock-rom.md#if-an-image-fails) |
+| Sideload stops at 47% | [Usually normal](custom-rom.md#is-it-stuck-at-47) |
+| No signal or fingerprint after flashing | [Restore your partition backup](backup-restore.md#restore-the-partitions) |
 
 ---
 
-## 6. Flashing Script Stops or Fails Mid-way
-
-Fixes:
-1. Keep phone in bootloader
-2. Re-check extracted firmware files
-3. Re-run flash script from clean folder
-4. Verify hash file if available
-
-Reference:
-- [Stock ROM Flashing](stock-rom.md)
-
----
-
-## 7. Essential Button Remap Not Working
-
-Fixes:
-1. Confirm both Essential packages are disabled before remap
-2. Re-open remapper app and rebind actions
-3. Prefer double-press or long-press mappings
-
-Reference:
-- [Essential Button Remap](essential-button-remap.md)
-
----
-
-## 8. Private Space Reset Did Not Apply
-
-Fixes:
-1. Confirm correct user ID from `pm list users`
-2. Retry `pm remove-user` with exact Private Space ID
-3. Reboot phone
-
-Reference:
-- [Private Space Reset](private-space-reset.md)
-
----
-
-## Recovery Ladder (When Unsure)
-
-Use this order:
-
-1. Reboot and re-check build/device state
-2. Restore only affected stock partitions
-3. If still broken, full stock ROM flash
-4. Reconfigure from known-good state
-
----
-
-## Related Pages
-
-- [Drivers and Tools](tools.md)
-- [Stock ROM Flashing](stock-rom.md)
-- [OTA Sideloading](ota-sideload.md)
-- [FAQ](faq.md)
-
+Source: [Nothing Archive - Galaga changelogs](https://nothingarchive.tech/docs/changelogs/galaga) and [Guides](https://nothingarchive.tech/docs/guides).

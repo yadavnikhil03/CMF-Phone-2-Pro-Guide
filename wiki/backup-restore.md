@@ -1,105 +1,57 @@
-# Backup and Restore Guide
+# Back Up and Restore
 
-This page focuses on safe backup and restore planning for CMF Phone 2 Pro before unlock, root, or flashing work.
+## Your personal data
 
----
+Unlocking, relocking and clean flashing erase **everything**. Before any of them, save your photos, files, chats, contacts and two-factor codes. The archive suggests Google One, copying folders to a computer, or Swift Backup if you are already rooted.
 
-## Why Backup Matters
+To copy your internal storage to a computer ([set up ADB](tools.md) first):
 
-Modding workflows can erase data or break critical partitions. A backup strategy lowers risk and gives you a clear recovery path.
+```bash
+adb pull /sdcard/ phone-backup
+```
 
-You should keep two backup types:
-- Personal data backup (photos, files, app data where possible)
-- Partition backup (advanced, root required)
+Open a few files on the computer before you erase the phone.
 
----
+## Partition backup (after root)
 
-## A. Personal Data Backup (All Users)
+A few hidden partitions hold data that is **unique to your phone**, such as the IMEI, network settings and fingerprint calibration. Without them you can lose mobile signal or the fingerprint sensor. Back them up as soon as you have root, **before** flashing a custom ROM or kernel.
 
-Before any unlock or flash operation:
+> **Correction:** older versions of this guide gave Qualcomm commands (`modemst1`, `modemst2`). The CMF Phone 2 Pro is **MediaTek**. If you made a backup with those commands, make a new one with the commands below.
 
-1. Copy photos/videos/documents to PC or cloud
-2. Sync contacts and notes
-3. Export important app data where app supports export
-4. Save 2FA recovery codes and account credentials
+1. Install **Termux**, open it and type `su`. Allow root access.
+2. Paste all of this:
 
-Recommended minimum:
-- Internal storage copy to PC
-- Cloud sync for contacts and media
+   ```bash
+   mkdir -p /sdcard/partitions_backup/
+   cd /sdcard/partitions_backup
+   dd if=/dev/block/by-name/nvram of=/sdcard/partitions_backup/nvram.img
+   dd if=/dev/block/by-name/nvdata of=/sdcard/partitions_backup/nvdata.img
+   dd if=/dev/block/by-name/persist of=/sdcard/partitions_backup/persist.img
+   dd if=/dev/block/by-name/nvcfg of=/sdcard/partitions_backup/nvcfg.img
+   dd if=/dev/block/by-name/protect1 of=/sdcard/partitions_backup/protect1.img
+   dd if=/dev/block/by-name/protect2 of=/sdcard/partitions_backup/protect2.img
+   ```
 
----
+3. Check that the `partitions_backup` folder has six files and none is 0 bytes.
+4. Copy the folder to a computer or other safe storage.
 
-## B. Partition Backup (Advanced Users)
+> **Never share these files.** They contain your IMEI.
 
-Partition backup is strongly recommended after bootloader unlock and root setup.
+## Restore the partitions
 
-For CMF Phone 2 Pro (QCom), critical partitions include items like:
-- persist
-- modemst1
-- modemst2
-- fsg
+Only do this if signal or fingerprint broke, and only with files from **your own phone**. It includes a factory reset.
 
-These hold calibration/network data. Corruption may cause cellular or fingerprint issues.
+In bootloader mode, from the backup folder:
 
-Detailed commands and restore notes are already documented in:
-- [Bootloader Unlock](unlock.md)
+```bash
+fastboot flash nvram nvram.img
+fastboot flash nvdata nvdata.img
+fastboot flash nvcfg nvcfg.img
+fastboot flash persist persist.img
+```
 
-Use Section D in that page for partition backup and restore commands.
-
----
-
-## C. Restore Scenarios
-
-### Scenario 1: Return to full stock state
-
-Use:
-- [Stock ROM Flashing](stock-rom.md)
-
-This is the primary path if you need a known-good base.
-
-### Scenario 2: OTA failing on rooted device
-
-Use:
-- [OTA Sideloading](ota-sideload.md)
-
-Follow Point A to restore stock partitions first.
-
-### Scenario 3: Bootloop after root patch
-
-Use:
-- [Rooting](rooting.md)
-
-Flash the original stock init_boot or boot image for your exact build.
+Then restart into recovery, do a factory reset, and start the system.
 
 ---
 
-## D. Safety Checks Before Any Restore
-
-- Confirm exact device: CMF Phone 2 Pro (Galaga)
-- Confirm exact build match for images
-- Verify file integrity where hash is available
-- Keep battery above 60%
-- Use stable USB cable and port
-- Do not disconnect while flashing
-
----
-
-## E. Suggested Backup Routine
-
-Use this repeatable routine before major changes:
-
-1. Export/copy personal data
-2. Save current build number
-3. Download matching stock images
-4. Keep platform-tools ready
-5. Keep links to stock flash and OTA guides handy
-
----
-
-## Related Pages
-
-- [Bootloader Unlock](unlock.md)
-- [Stock ROM Flashing](stock-rom.md)
-- [OTA Sideloading](ota-sideload.md)
-- [Troubleshooting](troubleshooting.md)
-
+Source: [Nothing Archive - Backing Up Essential Partitions](https://nothingarchive.tech/docs/guides#backing-up-essential-partitions).

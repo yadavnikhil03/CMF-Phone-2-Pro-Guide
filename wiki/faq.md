@@ -1,107 +1,67 @@
-# FAQ
+# Questions and Answers
 
-Frequently asked questions for CMF Phone 2 Pro modding workflows.
+## Updates
 
----
+**Do I need a computer to update?**
+No. [Download the file on your phone and use the hidden updater](ota-sideload.md).
 
-## General
+**Can installing an official update file brick my phone?**
+With a locked bootloader, the archive says no. The updater rejects files that aren't signed by Nothing or don't match.
 
-### Is this guide only for CMF Phone 2 Pro?
+**Why does it reject my file?**
+Usually it was made for a different starting build. Check the [table](ota-sideload.md#step-2-download-the-matching-file).
 
-Yes. Steps are organized for CMF Phone 2 Pro workflows. Do not assume commands/files are safe for other models.
+**Is Nothing OS 5 available?**
+Not for this phone in the archive, as of 25 December 2026. The newest build is Nothing OS 4.1, `B4.1-261028-1604`. Check the [firmware page](https://nothingarchive.tech/docs/firmware#galaga).
 
-### What should I do before any modding step?
+**How long will I get updates?**
+The archive lists 3 years of Android updates plus 3 more years of security updates. The phone was released on 28 April 2025.
 
-1. Back up personal data
-2. Note current build number
-3. Prepare ADB and Fastboot
-4. Keep stock restore path ready
+**Can I go back to an older version?**
+Not reliably with an update file. You need to [flash stock firmware](stock-rom.md), which needs an unlocked bootloader and erases the phone.
 
-Use:
-- [Tools](tools.md)
-- [Backup and Restore](backup-restore.md)
+## Firmware files
 
----
+**Which files do I need?**
+Boot, firmware, **every** logical part and the hash file for a full flash. Only the boot file for root. See [Download and Extract](firmware-download.md).
 
-## Bootloader and Warranty
+**Do I extract `.001`, `.002` and `.003` separately?**
+No. Keep them together and extract only `.001`.
 
-### Does unlocking bootloader erase data?
+**Why is there no `recovery.img`?**
+This phone doesn't have that partition.
 
-Yes. Unlocking performs a factory reset.
+**Can I use Nothing Phone (3a) Lite firmware?**
+No. The archive lists it separately, as `Galaxian`. Yours is `Galaga`.
 
-### Does unlocking void warranty?
+## Unlocking and root
 
-Yes. You can usually return to stock and relock, but Widevine and integrity behavior may still be affected.
+**Does unlocking erase my data?**
+Yes, everything. Relocking does too.
 
-Reference:
-- [Bootloader Unlock](unlock.md)
+**Does it void the warranty?**
+Yes. The archive says you can restore it by reflashing stock and relocking.
 
----
+**`boot` or `init_boot` for root?**
+`init_boot`.
 
-## Root and OTA
+**Can I update after rooting?**
+Yes, after you [undo the changes](ota-sideload.md#rooted-phones-undo-changes-first). Then root again.
 
-### Can I take OTA after rooting?
+**Is my phone Qualcomm or MediaTek?**
+MediaTek. Skip Qualcomm steps such as `modemst1` or EDL in other guides.
 
-Yes, but rooted devices usually need stock partitions restored first.
+## Everyday use
 
-Reference:
-- [OTA Sideloading](ota-sideload.md)
-- [Rooting](rooting.md)
+**I forgot my Private Space password.**
+[Reset it with your lock screen password](private-space-reset.md).
 
-### Which root method is easiest for beginners?
+**Can I change the Essential Key?**
+[Yes](essential-button-remap.md), and some apps need no root.
 
-Magisk is generally the easiest starting point.
-
-Reference:
-- [Root with Magisk](root-magisk.md)
-
----
-
-## Flashing and Recovery
-
-### What if device bootloops after flashing?
-
-Most common fix is restoring exact stock images for your current build or full stock ROM flash.
-
-Reference:
-- [Stock ROM Flashing](stock-rom.md)
-- [Troubleshooting](troubleshooting.md)
-
-### Can I downgrade with OTA zip?
-
-Not through normal OTA flow. Use stock flashing workflow for downgrade scenarios.
-
-Reference:
-- [Stock ROM Flashing](stock-rom.md)
+**Is my screen or sensor broken?**
+Dial `*#*#0#*#*` and [run the tests](dialer-codes.md).
 
 ---
 
-## Safety and Best Practices
-
-### Why is exact build matching important?
-
-Mismatched boot/init_boot/vendor_boot files can cause bootloops or update failures.
-
-### Can I skip backup if I am experienced?
-
-You can, but it is still high risk. Backup is strongly recommended before unlock, root, or flash.
-
----
-
-## Ecosystem Resources
-
-### Where can I find trusted apps and projects for Nothing/CMF?
-
-Use:
-- [Resource Index](resource-index.md)
-
-This page points to the curated Awesome Nothing ecosystem index.
-
----
-
-## Still Stuck?
-
-1. Check [Troubleshooting](troubleshooting.md)
-2. Open discussion in project community channels
-3. Share exact error message and current build number for accurate help
-
+Source: [Nothing Archive](https://nothingarchive.tech/).

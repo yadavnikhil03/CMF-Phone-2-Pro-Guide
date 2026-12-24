@@ -1,160 +1,83 @@
-# Stock ROM Flashing Guide
+# Flash Stock Firmware (Unbrick, Downgrade, Return to Stock)
 
-## Overview
+This reinstalls the whole official system from a computer. Use it when:
 
-This is the recommended method for manually clean flashing to a newer version of stock firmware or downgrading on CMF Phone 2 Pro. The process uses the Nothing Fastboot Flasher Script, which automates the flashing process.
+- the phone is stuck restarting or won't get past the logo,
+- you want an older Nothing OS version,
+- you want to go back to stock from a custom ROM, or before relocking.
 
-## Prerequisites
+> **Before you start**
+> - The bootloader **must already be unlocked**. If the phone won't start and the bootloader is locked, this method won't work: go to [Support and Repair](support-and-repair.md).
+> - A clean flash or a downgrade **erases everything**.
+> - Use a good cable, charge the phone, and keep the computer awake and online.
 
-### Requirements
+## Step 1: Prepare the folder
 
-- **PC with working Fastboot** - Windows 10+, Linux, or macOS
-- **Unlocked bootloader** - See Unlock guide for instructions
-- **Data wipe/loss (mandatory)** - Clean flashing/downgrading will erase all data
-- **Latest Android Platform Tools (ADB & Fastboot)** - Download from [Android Studio](https://developer.android.com/studio/releases/platform-tools)
-- **Google USB Drivers** - Download from [Android USB Drivers](https://developer.android.com/studio/run/win-usb)
-- **7-Zip** - Download from [7-Zip.org](https://www.7-zip.org/)
-- **Working internet connection** (to download platform-tools)
+Follow [Download and Extract the Firmware](firmware-download.md) until you have **35 `.img` files**, the hash file and `flash_all.bat` (or `flash_all.sh`) in one folder.
 
-### Important Notes
+## Step 2: Put the phone in bootloader mode
 
-✍️ **What's Possible:**
-- ➡️ Upgrade to newer Nothing OS versions
-- ➡️ Downgrade to older Nothing OS versions
-- ➡️ Clean flash (erases data)
-- ➡️ Dirty flash (preserves data)
-- ➡️ Restore stock Nothing OS from custom ROM
+- **Phone starts normally:** connect it and run `adb reboot bootloader`.
+- **Phone won't start:** hold **Power + Volume Down**, and let go of Power when the logo appears.
 
-📌 **Before You Start:**
-- Visual guides have been linked in the guide below for beginners
-- Download the flashing script and OTA images for **your specific model only**
-- Follow the on-screen instructions carefully
-- Learn how to extract split 7z files correctly - The format should be `7z.001`, `7z.002`, etc., NOT `7z.001.7z`, `7z.002.7z`
+On Windows, open **Device Manager**. You must see **Android Bootloader Interface**. If not, fix the [USB driver](tools.md) first.
 
-## Step 1: Download Stock Firmware Files
+## Step 3: Run the script
 
-Go to [Nothing Archive - CMF Phone 2 Pro Release Index](https://github.com/spike0en/nothing_archive/releases) and download the following files for your desired firmware build:
+- **Windows:** double-click `flash_all.bat` and allow administrator access.
+- **Linux and macOS:** in the folder, run:
 
-- `image-boot.7z`
-- `image-firmware.7z`
-- `image-logical.7z.001` through `image-logical.7z.00x` (all split files)
-- `-hash.sha256` (optional but recommended for integrity verification)
-
-## Step 2: Extract Firmware Files
-
-1. **Create a dedicated flashing folder** - Create a new folder on your PC (e.g., `CMF_Stock_Flash`)
-
-2. **Place downloaded files** - Put all `.7z` files and the hash file in this folder
-
-3. **Extract files:**
-   - **Windows:** Right-click on `image-boot.7z` → Select "Extract to *"
-   - Repeat for `image-firmware.7z` and `image-logical.7z.001`
-   - **Linux/Mac:** Run `7za -y x "*.7z*"`
-
-**Note:** All extracted `*.img` files should be in the same folder.
-
-## Step 3: Download Nothing Fastboot Flasher Script
-
-Download the appropriate flashing script for CMF Phone 2 Pro:
-
-- **Windows:** [flash_all.bat](https://github.com/spike0en/nothing_fastboot_flasher/blob/galaga-tetris/Windows/flash_all.bat)
-- **Bash (Linux/Mac):** [flash_all.sh](https://github.com/spike0en/nothing_fastboot_flasher/blob/galaga-tetris/bash/flash_all.sh)
-
-Place the script in the same folder as the extracted `.img` files.
-
-## Step 4: Prepare Your Device
-
-1. **Connect phone to PC** via USB cable
-2. **Enable USB Debugging:**
-   - Settings > Developer Options > Enable USB Debugging
-3. **Boot to Bootloader:**
-   ```
-   adb reboot bootloader
-   ```
-4. **Verify device is detected:**
-   ```
-   fastboot devices
-   ```
-   You should see your device listed.
-
-## Step 5: Run the Flashing Script
-
-**Windows:**
-- Double-click `flash_all.bat` in the flashing folder
-- Or run from Command Prompt:
-  ```
-  cd path\to\flashing\folder
-  flash_all.bat
+  ```bash
+  chmod +x flash_all.sh
+  bash flash_all.sh
   ```
 
-**Linux/Mac:**
-```
-chmod +x flash_all.sh
-bash flash_all.sh
-```
+It downloads the latest platform-tools by itself.
 
-## Step 6: Follow Script Prompts
+## Step 4: Answer the questions
 
-The script will ask you several questions:
+These are the Windows script's questions, in order. The Linux and macOS version asks similar ones.
 
-1. **Confirm flashing folder contents** - Verify files are correct
-2. **Hash verification** - Choose to verify file integrity if you have the `.sha256` file
-3. **Wipe data:** 
-   - Type `Y` for clean flash or downgrade
-   - Type `N` for dirty flash or upgrade
-4. **Flash both slots:**
-   - Type `Y` for standard procedure
-   - Type `N` if you have specific reasons not to
-5. **Disable Android Verified Boot:**
-   - Type `N` (recommended)
-   - **Warning:** Typing `Y` may prevent bootloader unlock in the future
+| The script asks | Answer |
+| :--- | :--- |
+| Is your device bootloader unlocked? | `Y`, if it is |
+| Are you in bootloader mode? | `Y` |
+| Are your fastboot drivers properly installed? | `Y`, if you saw *Android Bootloader Interface* |
+| Begin (Y) or skip hash (N) verification | `Y` |
+| **Wipe Data?** | `Y` for a clean flash or **downgrade** (erases everything). `N` only to upgrade and keep data |
+| Flash images on both slots? | `N` if unsure |
+| **Disable android verified boot?** | **`N`**. With `Y` you can't lock the bootloader later |
+| Flashing ... failed, continue? | `N`, then read *If an image fails* below |
+| Reboot to system? | `Y`, **only if there were no errors** |
 
-## Step 7: Monitor Flashing Progress
+The script flashes slot A. During the process the phone switches to another screen called *fastbootd*. That is expected, so leave it connected.
 
-- Wait for all partitions to flash successfully
-- Do **NOT** disconnect the phone or close the script
-- If stuck at a certain percentage, wait a bit longer
+## If an image fails
 
-## Step 8: Verify Success and Reboot
+> **Don't restart into the system after an error.** The archive warns that this can soft-brick or hard-brick the phone.
 
-- Confirm all partitions flashed successfully in the script output
-- When prompted, choose to reboot to system: `Y`
-- Device will reboot and boot into the stock ROM
+1. Go back to bootloader mode.
+2. Fix the cause: a missing or damaged file, the driver, the cable or the USB port.
+3. Run the script again from the beginning.
 
-## Important Notes
+| Problem | Fix |
+| :--- | :--- |
+| No fastboot device detected | Try another cable and USB port, then reinstall the [driver](tools.md) |
+| platform-tools won't download | Download [platform-tools](https://developer.android.com/tools/releases/platform-tools) yourself and unzip it, so a `platform-tools` folder sits next to the script. On Linux and macOS, follow the folder path the script prints |
+| The **logical** images fail | Put [super_empty_galaga.img](https://archive.org/download/nothing-archive/spike0en/fullota/galaga/super_empty_galaga.img) in the folder, renamed to `super_empty.img`, and run the script again. It resets the system layout first |
 
-- **A working internet connection is required** - The script downloads platform-tools if not present
-- **Ensure `Android Bootloader Interface` is visible in Device Manager** when device is in bootloader mode
-- **Do NOT reboot before all partitions are flashed** - This may cause soft/hard bricks
-- **For best results, use Windows 10+ with functional `curl`, `tar`, and `PowerShell`**
+## No computer?
 
-## Troubleshooting
+The archive's flasher also has a [Termux version](https://github.com/spike0en/nothing_flasher/tree/galaga-tetris#flashing-with-termux-no-pc) that runs on a second Android phone, using OTG or a USB-C to USB-C cable.
 
-### Script fails to download platform-tools:
-- Manually download platform-tools latest version
-- Unzip into a folder named `platform-tools-latest/platform-tools/` in the flashing directory
-- Re-run the script
+## Afterwards
 
-### Device not detected in fastboot:
-- Reinstall Google USB drivers
-- Try a different USB port (avoid USB 3.0 if possible)
-- Try a different USB cable
+Set up the phone and [install any newer updates](ota-sideload.md). To lock the bootloader again, read [Relock the bootloader](unlock.md#relock-the-bootloader) first.
 
-### Flashing fails mid-process:
-- Reboot to bootloader: `adb reboot bootloader`
-- Re-run the script to resume flashing
+**Still completely dead?** See [Recovery and Unbricking](recovery.md).
 
-### Device doesn't boot after flashing:
-- Reboot to bootloader and reflash
-- If still fails, check that firmware files are not corrupted
-- Verify hash of downloaded files matches the `.sha256` file
+Video help linked by the archive (general, not specific to this phone): [Droidwin](https://www.youtube.com/watch?v=YCYEjdC3oHM), [The Nothing Lab](https://www.youtube.com/watch?v=l0P9gosl64s), [QZX Tech](https://www.youtube.com/watch?v=66H2MVElyAY).
 
-## Post-Flash Steps
+---
 
-After successfully flashing stock ROM:
-
-1. Device will boot into stock Nothing OS
-2. Set up your device as new or restore from backup
-3. (Optional) Update to latest Nothing OS version via System Updater
-
-**Enjoy your stock Nothing OS!**
+Source: [Nothing Archive - Flashing Stock ROM](https://nothingarchive.tech/docs/guides#flashing-stock-rom-unbrick--downgrade) and [Nothing Flasher, galaga-tetris](https://github.com/spike0en/nothing_flasher/tree/galaga-tetris).

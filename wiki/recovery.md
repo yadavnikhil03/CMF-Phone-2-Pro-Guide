@@ -1,93 +1,55 @@
-# Recovery Guide
+# Recovery and Unbricking
 
-This page explains recovery options for CMF Phone 2 Pro and how to use recovery mode safely during OTA and custom ROM workflows.
+Find the line that matches your phone. Start with the gentlest fix.
 
----
+| What you see | Try this |
+| :--- | :--- |
+| Starts, but an app makes it unstable | [Safe mode](#safe-mode) |
+| Restarts forever after rooting | [Put back the stock boot image](#bootloop-after-rooting) |
+| Restarts forever after flashing, or stuck at the logo | [Flash stock firmware](stock-rom.md) (needs an unlocked bootloader) |
+| Won't start and the bootloader is **locked** | [Support and Repair](support-and-repair.md) |
+| No screen and not detected in bootloader mode | [Hard brick](#hard-brick-last-resort) |
 
-## Recovery Types You May Use
+## Reach bootloader mode
 
-1. Stock recovery
-	 - Best for factory reset and ADB sideload of official OTA/custom ROM packages
-2. AOSP/ROM-provided recovery
-	 - Common in custom ROM instructions
-3. Custom recovery (if available for your build)
-	 - Used by advanced users for extra utilities
+- From a working phone: `adb reboot bootloader`
+- From a phone that won't start: hold **Power + Volume Down**, and let go of Power when the logo appears.
 
----
+Check the connection with `fastboot devices`.
 
-## Enter Recovery Mode
+## Safe mode
 
-From Android system:
+Safe mode helps you see whether an app you installed causes the problem. The archive links to [this safe mode walkthrough](https://www.hardreset.info/devices/nothing/nothing-phone-2/safe-mode/). It was written for the Nothing Phone (2), so small details may differ.
 
-```bash
-adb reboot recovery
-```
+## Bootloop after rooting
 
-From bootloader (when supported by workflow):
+This usually means the patched image didn't match your build.
 
-```bash
-fastboot reboot recovery
-```
+1. [Download the `-image-boot` file](firmware-download.md) for **exactly** the build on your phone and extract it.
+2. Enter bootloader mode and run:
 
----
+   ```bash
+   fastboot flash init_boot init_boot.img
+   fastboot reboot
+   ```
 
-## Common Recovery Tasks
+If that doesn't help, [flash stock firmware](stock-rom.md).
 
-### 1. Factory Reset from Recovery
+## About recovery mode
 
-Used before clean custom ROM install.
+- This phone has **no separate `recovery` partition**. Ignore any guide that tells you to run `fastboot flash recovery` on it. For custom ROMs, the archive uses `vendor_boot` instead.
+- Open recovery with `adb reboot recovery`, or with `fastboot reboot recovery` from the bootloader.
+- **Factory Reset > Format data / factory reset** erases everything on the phone.
 
-General path in recovery UI:
-- Factory Reset > Format data / factory reset
+## Hard brick (last resort)
 
-### 2. ADB Sideload from Recovery
+Only read on if [flashing stock firmware](stock-rom.md) is impossible.
 
-Used for OTA zip or ROM zip install.
-
-In recovery UI:
-- Apply Update > Apply from ADB
-
-On PC:
-
-```bash
-adb sideload your-package.zip
-```
-
-### 3. Reboot Between Recovery and System
-
-Use recovery menu options:
-- Reboot to system
-- Reboot to bootloader
+- If the phone is under warranty or you are unsure, choose the [official service](support-and-repair.md).
+- This phone uses a **MediaTek** chip. Guides about Qualcomm **EDL, 9008 or Firehose** are not for it.
+- The archive lists [MediaTek drivers and unbrick resources](https://nothingarchive.tech/docs/guides#hard-unbrick), but **no tool made specifically for the CMF Phone 2 Pro**. The *Pacman Flash Tool* is for the Phone (2a) series, so don't use it here.
+- The archive warns that those are leaked service tools from third parties. It doesn't guarantee that they are safe.
 
 ---
 
-## Safety Rules
-
-- Always verify package/build compatibility before sideload
-- Do not interrupt sideload or flash process
-- Keep battery above 60%
-- If progress pauses at common percentages (for example around 47%), wait patiently
-- Keep one known-good stock path ready via [Stock ROM Flashing](stock-rom.md)
-
----
-
-## Recovery Usage by Workflow
-
-- Custom ROM install:
-	- [Custom ROM](custom-rom.md)
-- OTA sideload:
-	- [OTA Sideloading](ota-sideload.md)
-- Post-failure recovery path:
-	- [Troubleshooting](troubleshooting.md)
-
----
-
-## When to Avoid Recovery Flashing Experiments
-
-Avoid random recovery image flashing unless the image is verified for:
-- CMF Phone 2 Pro
-- Your current base build
-- Current bootloader/partition layout
-
-If unsure, use stock flashing and OTA methods documented in this repo.
-
+Source: [Nothing Archive - Guides](https://nothingarchive.tech/docs/guides), [Nothing Flasher](https://github.com/spike0en/nothing_flasher/tree/galaga-tetris).

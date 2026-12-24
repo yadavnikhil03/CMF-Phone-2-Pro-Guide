@@ -1,35 +1,43 @@
 const guideMeta = {
-  landing: { titleEn: "Landing", titleHi: "Landing", file: "wiki/landing.md" },
-  tools: { titleEn: "Tools and Drivers Setup", titleHi: "Tools aur Drivers Setup", file: "wiki/tools.md" },
-  unlock: { titleEn: "Unlock Bootloader", titleHi: "Bootloader Unlock", file: "wiki/unlock.md" },
-  backup: { titleEn: "Backup and Restore", titleHi: "Backup aur Restore", file: "wiki/backup-restore.md" },
-  rootMagisk: { titleEn: "Root with Magisk", titleHi: "Magisk se Root", file: "wiki/root-magisk.md" },
-  rooting: { titleEn: "Rooting Full Guide", titleHi: "Rooting Full Guide", file: "wiki/rooting.md" },
-  ota: { titleEn: "OTA Sideload", titleHi: "OTA Sideload", file: "wiki/ota-sideload.md" },
-  stock: { titleEn: "Stock ROM Flashing", titleHi: "Stock ROM Flash", file: "wiki/stock-rom.md" },
-  recovery: { titleEn: "Recovery Guide", titleHi: "Recovery Guide", file: "wiki/recovery.md" },
-  troubleshoot: { titleEn: "Troubleshooting", titleHi: "Troubleshooting", file: "wiki/troubleshooting.md" },
-  faq: { titleEn: "FAQ", titleHi: "FAQ", file: "wiki/faq.md" },
-  resources: { titleEn: "Resource Index", titleHi: "Resource Index", file: "wiki/resource-index.md" },
-  button: { titleEn: "Essential Button Remap", titleHi: "Essential Button Remap", file: "wiki/essential-button-remap.md" },
-  privateSpace: { titleEn: "Private Space Reset", titleHi: "Private Space Reset", file: "wiki/private-space-reset.md" },
-  dexopt: { titleEn: "Dexopt Optimization", titleHi: "Dexopt Optimization", file: "wiki/dexopt.md" },
-  customRom: { titleEn: "Custom ROM", titleHi: "Custom ROM", file: "wiki/custom-rom.md" }
+  landing: { titleEn: "What Do You Need?", titleHi: "Kya Help Chahiye?", file: "wiki/landing.md" },
+  troubleshoot: { titleEn: "Troubleshooting", titleHi: "Problem Solve Karo", file: "wiki/troubleshooting.md" },
+  dialer: { titleEn: "Test Your Hardware", titleHi: "Hardware Test Karo", file: "wiki/dialer-codes.md" },
+  support: { titleEn: "Support and Repair", titleHi: "Support aur Repair", file: "wiki/support-and-repair.md" },
+  ota: { titleEn: "Update Your Phone", titleHi: "Phone Update Karo", file: "wiki/ota-sideload.md" },
+  updates: { titleEn: "Updates and Fixes", titleHi: "Updates aur Fixes", file: "wiki/updates.md" },
+  button: { titleEn: "Essential Key", titleHi: "Essential Key", file: "wiki/essential-button-remap.md" },
+  camera: { titleEn: "Google Camera", titleHi: "Google Camera", file: "wiki/camera.md" },
+  privateSpace: { titleEn: "Private Space Password", titleHi: "Private Space Password", file: "wiki/private-space-reset.md" },
+  dexopt: { titleEn: "Slow Apps", titleHi: "Slow Apps", file: "wiki/dexopt.md" },
+  resources: { titleEn: "Apps and Wallpapers", titleHi: "Apps aur Wallpapers", file: "wiki/resource-index.md" },
+  faq: { titleEn: "Questions and Answers", titleHi: "Sawaal Jawaab", file: "wiki/faq.md" },
+  tools: { titleEn: "Set Up Your Computer", titleHi: "Computer Setup", file: "wiki/tools.md" },
+  backup: { titleEn: "Back Up and Restore", titleHi: "Backup aur Restore", file: "wiki/backup-restore.md" },
+  unlock: { titleEn: "Unlock or Relock Bootloader", titleHi: "Bootloader Unlock ya Relock", file: "wiki/unlock.md" },
+  firmware: { titleEn: "Download and Extract Firmware", titleHi: "Firmware Download aur Extract", file: "wiki/firmware-download.md" },
+  stock: { titleEn: "Flash Stock Firmware", titleHi: "Stock Firmware Flash", file: "wiki/stock-rom.md" },
+  recovery: { titleEn: "Recovery and Unbricking", titleHi: "Recovery aur Unbrick", file: "wiki/recovery.md" },
+  rooting: { titleEn: "Root the Phone", titleHi: "Phone Root Karo", file: "wiki/rooting.md" },
+  rootMagisk: { titleEn: "Magisk Short Version", titleHi: "Magisk Short Version", file: "wiki/root-magisk.md" },
+  customRom: { titleEn: "Install a Custom ROM", titleHi: "Custom ROM Install", file: "wiki/custom-rom.md" }
 };
 
 const routes = {
-  starter: ["landing", "tools", "unlock", "backup", "faq", "resources"],
-  root: ["tools", "unlock", "backup", "rootMagisk", "rooting", "ota", "troubleshoot"],
-  ota: ["backup", "ota", "rootMagisk", "troubleshoot", "faq"],
-  stock: ["tools", "stock", "recovery", "backup", "troubleshoot"],
-  repair: ["troubleshoot", "recovery", "stock", "privateSpace", "button", "faq"]
+  starter: ["landing", "troubleshoot", "dialer", "ota", "support", "faq"],
+  ota: ["ota", "updates", "troubleshoot"],
+  features: ["button", "camera", "privateSpace", "dexopt", "resources"],
+  repair: ["recovery", "firmware", "stock", "support"],
+  stock: ["tools", "backup", "unlock", "firmware", "stock"],
+  root: ["tools", "backup", "unlock", "firmware", "rooting", "rootMagisk", "customRom"]
 };
+
+const repoBase = "https://github.com/yadavnikhil03/CMF-Phone-2-Pro-Guide/blob/main/";
 
 const labels = {
   en: {
-    eyebrow: "FOR NEW + ADVANCED USERS",
-    heroTitle: "Pick your goal.<br>Follow a clean sequence.",
-    heroSub: "This flow builder turns your guide into clear paths so users never get stuck wondering where to start.",
+    eyebrow: "YOUR CMF PHONE 2 PRO HELPER",
+    heroTitle: "What do you need?<br>We'll do it step by step.",
+    heroSub: "Pick what fits and follow the steps. Most problems need no computer and no root.",
     reset: "Reset Progress",
     pathHeading: "Recommended Path",
     quickHeading: "Quick Access",
@@ -51,11 +59,12 @@ const labels = {
     globalProgressLabel: "Overall Progress",
     activePathLabel: "Active Path",
     goals: {
-      starter: "Safe Start",
-      root: "Root Access",
-      ota: "OTA Continuity",
-      stock: "Back to Stock",
-      repair: "Repair Flow"
+      starter: "I have a problem",
+      ota: "Update my phone",
+      features: "Everyday features",
+      repair: "Phone won't start",
+      stock: "Reinstall or downgrade",
+      root: "Root or custom ROM"
     },
     decisionTitle: "Smart Start",
     decisionPill: "Answer quick questions",
@@ -64,16 +73,16 @@ const labels = {
     usePath: "Use this path",
     decisionPrefix: "Recommended by smart start:",
     decisionQuestions: {
-      q1: "Do you want root-level changes on your phone?",
-      q2: "Do you need to keep OTA updates working after root?",
-      q3: "Is your phone unstable, bootlooping, or failing updates right now?",
-      q4: "Do you want a fully clean stock firmware setup?"
+      q1: "Is your phone stuck restarting, or not starting at all?",
+      q2: "Do you want to install an update?",
+      q3: "Do you want root or a custom ROM?",
+      q4: "Do you want an older version, or a full reinstall from a computer?"
     }
   },
   hi: {
-    eyebrow: "NAYE AUR ADVANCED USERS KE LIYE",
-    heroTitle: "Apna goal chuno.<br>Step by step flow follow karo.",
-    heroSub: "Yeh flow builder guide ko clear paths me convert karta hai taaki start point confuse na kare.",
+    eyebrow: "AAPKA CMF PHONE 2 PRO HELPER",
+    heroTitle: "Kya help chahiye?<br>Step by step karte hain.",
+    heroSub: "Jo aap par fit ho woh chuno aur steps follow karo. Zyada tar problems me computer ya root nahi chahiye.",
     reset: "Progress Reset",
     pathHeading: "Recommended Path",
     quickHeading: "Quick Access",
@@ -95,11 +104,12 @@ const labels = {
     globalProgressLabel: "Overall Progress",
     activePathLabel: "Active Path",
     goals: {
-      starter: "Safe Start",
-      root: "Root Access",
-      ota: "OTA Continuity",
-      stock: "Back to Stock",
-      repair: "Repair Flow"
+      starter: "Phone me problem hai",
+      ota: "Phone update karna hai",
+      features: "Roz ke features",
+      repair: "Phone start nahi hota",
+      stock: "Reinstall ya downgrade",
+      root: "Root ya custom ROM"
     },
     decisionTitle: "Smart Start",
     decisionPill: "Quick questions ka answer do",
@@ -108,18 +118,18 @@ const labels = {
     usePath: "Ye path use karo",
     decisionPrefix: "Smart start recommendation:",
     decisionQuestions: {
-      q1: "Kya aap phone me root-level changes chahte ho?",
-      q2: "Root ke baad OTA updates chalne chahiye?",
-      q3: "Kya phone abhi unstable hai, bootloop ho raha hai, ya update fail ho raha hai?",
-      q4: "Kya aapko bilkul clean stock firmware setup chahiye?"
+      q1: "Kya phone baar baar restart ho raha hai, ya start hi nahi ho raha?",
+      q2: "Kya aapko update install karna hai?",
+      q3: "Kya aapko root ya custom ROM chahiye?",
+      q4: "Kya aapko purana version ya computer se full reinstall chahiye?"
     }
   }
 };
 
 const decisionFlow = {
-  q1: { yes: "q2", no: "q3" },
-  q2: { yes: "ota", no: "root" },
-  q3: { yes: "repair", no: "q4" },
+  q1: { yes: "repair", no: "q2" },
+  q2: { yes: "ota", no: "q3" },
+  q3: { yes: "root", no: "q4" },
   q4: { yes: "stock", no: "starter" }
 };
 
@@ -262,7 +272,7 @@ function renderRoute() {
       </div>
       <div class="step-actions">
         <button class="btn primary" data-preview="${item.file}">${txt("preview")}</button>
-        <a class="btn linkish" href="${item.file}" target="_blank" rel="noopener">${txt("open")}</a>
+        <a class="btn linkish" href="${repoBase}${item.file}" target="_blank" rel="noopener">${txt("open")}</a>
         <button class="btn success" data-done="${id}">${doneLabel}</button>
       </div>
     `;
@@ -278,11 +288,11 @@ function renderRoute() {
 }
 
 function renderQuickLinks() {
-  const keys = ["landing", "tools", "unlock", "rootMagisk", "ota", "stock", "troubleshoot", "faq"];
+  const keys = ["troubleshoot", "ota", "updates", "dialer", "firmware", "recovery", "support", "faq"];
   quickLinks.innerHTML = keys
     .map((k) => guideMeta[k])
     .filter(Boolean)
-    .map((item) => `<a class="quick-link" href="${item.file}" target="_blank" rel="noopener">${titleFor(item)}</a>`)
+    .map((item) => `<a class="quick-link" href="${repoBase}${item.file}" data-guide="${item.file}">${titleFor(item)}</a>`)
     .join("");
 }
 
@@ -370,29 +380,99 @@ function applyKeyboardFocus() {
   focusRow(focusedStepIndex);
 }
 
-async function loadMarkdown(path) {
+function slugify(text) {
+  // Matches GitHub heading anchors so links like "tools.md#not-detected" work in both places.
+  return text.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, "").replace(/\s/g, "-");
+}
+
+function scrollToHeading(anchor) {
+  const target = anchor && markdownView.querySelector(`#${CSS.escape(anchor)}`);
+  if (target) {
+    markdownView.scrollTop += target.getBoundingClientRect().top - markdownView.getBoundingClientRect().top - 12;
+  }
+}
+
+function prepareMarkdown(path) {
+  const pageUrl = new URL(path, document.baseURI);
+
+  markdownView.querySelectorAll("h1, h2, h3, h4").forEach((heading) => {
+    heading.id = slugify(heading.textContent);
+  });
+  markdownView.querySelectorAll("img").forEach((img) => {
+    img.src = new URL(img.getAttribute("src"), pageUrl).href;
+  });
+  markdownView.querySelectorAll("table").forEach((table) => {
+    const wrap = document.createElement("div");
+    wrap.className = "table-wrap";
+    table.replaceWith(wrap);
+    wrap.appendChild(table);
+  });
+  markdownView.querySelectorAll("a[href]").forEach((link) => {
+    const href = link.getAttribute("href");
+    if (/^[a-z][a-z0-9+.-]*:/i.test(href)) {
+      link.target = "_blank";
+      link.rel = "noopener";
+      return;
+    }
+    const [file, anchor = ""] = href.split("#");
+    link.dataset.guide = file ? `wiki/${file.replace(/^\.\//, "")}` : path;
+    link.dataset.anchor = anchor;
+    link.href = `${repoBase}${link.dataset.guide}${anchor ? `#${anchor}` : ""}`;
+  });
+}
+
+let loadId = 0;
+
+async function loadMarkdown(path, anchor = "") {
+  const id = ++loadId;
   try {
     markdownView.textContent = txt("loading");
-    openRaw.href = path;
+    openRaw.href = `${repoBase}${path}`;
     const response = await fetch(path);
     if (!response.ok) {
       throw new Error(`Failed: ${response.status}`);
     }
     const markdown = await response.text();
+    if (id !== loadId) {
+      return;
+    }
     markdownView.innerHTML = marked.parse(markdown);
+    prepareMarkdown(path);
     markdownView.dataset.loaded = "yes";
     markdownView.scrollTop = 0;
+    if (anchor) {
+      await Promise.all([...markdownView.querySelectorAll("img")].map((img) => img.decode().catch(() => {})));
+      if (id === loadId) {
+        scrollToHeading(anchor);
+      }
+    }
   } catch (error) {
-    markdownView.textContent = txt("loadFailed");
+    if (id === loadId) {
+      markdownView.textContent = txt("loadFailed");
+    }
   }
 }
+
+function openGuide(path, anchor = "") {
+  document.querySelector(".viewer").scrollIntoView({ behavior: "smooth", block: "start" });
+  return loadMarkdown(path, anchor);
+}
+
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("a[data-guide]");
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey) {
+    return;
+  }
+  event.preventDefault();
+  openGuide(link.dataset.guide, link.dataset.anchor);
+});
 
 function bindStepActions() {
   [...document.querySelectorAll("[data-preview]")].forEach((btn) => {
     btn.addEventListener("click", () => {
       const path = btn.getAttribute("data-preview");
       if (path) {
-        loadMarkdown(path);
+        openGuide(path);
       }
     });
   });
