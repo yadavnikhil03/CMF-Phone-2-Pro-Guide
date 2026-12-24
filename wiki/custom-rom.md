@@ -75,6 +75,10 @@ fastboot -w update rom.zip
 
 Use its built-in updater, or **Apply from ADB** in recovery. If the maintainer doesn't say updating without a wipe is supported, do a clean install.
 
+## Can I relock the bootloader afterwards?
+
+No, not while a custom ROM is installed: it may brick the phone. [Return to stock first](unlock.md#relock-the-bootloader).
+
 ## Go back to Nothing OS
 
 [Flash stock firmware](stock-rom.md) with a data wipe.

@@ -45,6 +45,8 @@ The phone erases itself and restarts. An **Orange State** warning at every start
 
 > **Danger:** relocking with modified partitions may **brick** the phone. Flash clean stock firmware first, every time.
 
+**Can I relock with LineageOS or another custom ROM installed?** Don't. A custom ROM means modified partitions, and the archive warns that relocking like that may brick the phone. It has no method for relocking this phone on a custom ROM. Keep the bootloader unlocked while you use one, or return to stock with the steps below and then relock.
+
 1. Back up your data. Relocking **erases everything**.
 2. Remove your screen lock and your Google account. Otherwise the phone may ask for that old account after the reset (Factory Reset Protection), and you could be locked out.
 3. Do a **clean flash** of [stock firmware](stock-rom.md). Answer `Y` to wiping data and **`N`** to disabling Android Verified Boot.

@@ -39,6 +39,9 @@ No. The archive lists it separately, as `Galaxian`. Yours is `Galaga`.
 **Does unlocking erase my data?**
 Yes, everything. Relocking does too.
 
+**Can I run LineageOS or another custom ROM and relock the bootloader?**
+Not safely. The archive warns that relocking with modified partitions may brick the phone. Stay unlocked on a custom ROM, or [go back to stock first, then relock](unlock.md#relock-the-bootloader).
+
 **Does it void the warranty?**
 Yes. The archive says you can restore it by reflashing stock and relocking.
 
