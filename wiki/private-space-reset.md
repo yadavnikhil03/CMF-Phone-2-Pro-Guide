@@ -1,18 +1,39 @@
 # Forgot Your Private Space Password
 
-Nothing OS can reset it. **You don't need a computer, and the feature isn't described as deleting anything.**
+Nothing OS can reset it with your normal lock screen password.
 
-Since the June 2025 update (`Galaga_V3.2-250616-1258`), Nothing's release notes say you can reset the Private Space password with your **lock screen password**, in **Reset options**.
+| Computer | Erases the phone | You also need |
+| :--- | :--- | :--- |
+| Not needed | Not described as deleting anything | Your lock screen password |
 
-1. Check that your build is `V3.2-250616-1258` or newer. If not, [update your phone](ota-sideload.md).
-2. Open Private Space, and look for **Reset options** where it asks for the password.
-3. Confirm with your lock screen password and set a new one.
+## Step 1: Check your build
+
+Open **Settings > About phone** and tap the device banner. You need build `V3.2-250616-1258` (June 2025) or newer.
+
+Yours is older? [Update Your Phone](ota-sideload.md) first.
+
+<!-- demo: build-number -->
+
+## Step 2: Open the reset options
+
+Open Private Space. Where it asks for the password, look for **Reset options**.
 
 The release note doesn't give the exact menu path, so the wording may differ slightly on your version.
 
-> **Careful:** older versions of this guide used `adb shell pm remove-user`. That **permanently deletes everything in Private Space**, and it isn't in Nothing Archive, so it was removed.
+## Step 3: Set a new password
 
-Can't get in? Ask [official support](support-and-repair.md) before trying anything that deletes data.
+Confirm with your **lock screen password**, then choose a new Private Space password.
+
+## Done
+
+Open Private Space with the new password and check that your files and apps are there.
+
+## If it doesn't work
+
+| Problem | What to do |
+| :--- | :--- |
+| You can't find Reset options, or can't get in | Ask [official support](support-and-repair.md) before trying anything that deletes data |
+| A guide tells you to run `adb shell pm remove-user` | **Don't.** It permanently deletes everything in Private Space. Older versions of this guide used it, and it was removed |
 
 ---
 

@@ -2,37 +2,51 @@
 
 ![](https://github.com/user-attachments/assets/36f8c500-7f66-4633-9d80-bbfd7a5f4a68)
 
-###### Version 2.0.0 • Last updated: 2026-12-25 • Newest build covered: `Galaga_B4.1-261028-1604` (Nothing OS 4.1)
+###### Version 2.1.0 • Last updated: 2027-01-01 • Newest build covered: `Galaga_B4.1-261028-1604` (Nothing OS 4.1)
 
-A friendly, step-by-step helper for the **CMF Phone 2 Pro**. Firmware, commands and fixes come from **[Nothing Archive](https://nothingarchive.tech/)**, and every page links to its source.
+A friendly, step-by-step helper for the **CMF Phone 2 Pro**. Choose your situation and follow one set of steps from start to finish. Firmware, commands and fixes come from **[Nothing Archive](https://nothingarchive.tech/)**, and every page links to its source.
 
-# Start Here: [What do you need help with?](./wiki/landing.md)
+# [Open the web guide](https://yadavnikhil03.github.io/CMF-Phone-2-Pro-Guide/)
+
+The easiest way to use this guide: search your problem, see one step at a time, and continue where you stopped.
+
+Prefer to read on GitHub? Start with [What do you need help with?](./wiki/landing.md) or choose below.
 
 ## My phone has a problem
 
-- [Troubleshooting](./wiki/troubleshooting.md): find your problem and its fix
-- [Test your hardware with dialer codes](./wiki/dialer-codes.md)
-- [Phone keeps restarting or won't start](./wiki/recovery.md)
-- [Slow apps](./wiki/dexopt.md)
-- [Forgot the Private Space password](./wiki/private-space-reset.md)
-- [Support, repair and spare parts](./wiki/support-and-repair.md)
+| What's happening | Follow this |
+| :--- | :--- |
+| It won't start, or keeps restarting | [Phone Won't Start](./wiki/recovery.md) |
+| It starts, but crashes or restarts while I use it | [Starts but Crashes](./wiki/safe-mode.md) |
+| Battery, calls, Wi-Fi, camera or something else isn't right | [Something Isn't Working Right](./wiki/troubleshooting.md) |
+| Screen, touch or a sensor seems faulty | [Test Your Hardware](./wiki/dialer-codes.md) |
+| Apps open slowly | [Apps Open Slowly](./wiki/dexopt.md) |
+| I forgot my Private Space password | [Private Space Password](./wiki/private-space-reset.md) |
+| No signal or fingerprint after flashing | [Fix Lost Signal or Fingerprint](./wiki/partition-restore.md) |
+| It's broken, or I need a repair or spare part | [Support and Repair](./wiki/support-and-repair.md) |
 
-## Everyday use (no computer or root needed)
+## I want to do something (no computer or root needed)
 
-- [Update your phone](./wiki/ota-sideload.md), with screenshots
-- [What each update fixed](./wiki/updates.md)
-- [Change the Essential Key](./wiki/essential-button-remap.md)
-- [Google Camera](./wiki/camera.md)
-- [Apps, wallpapers and more](./wiki/resource-index.md)
-- [Questions and answers](./wiki/faq.md)
+| Goal | Follow this |
+| :--- | :--- |
+| Get the newest update | [Update Your Phone](./wiki/ota-sideload.md) |
+| Change what the Essential Key does | [Essential Key](./wiki/essential-button-remap.md) |
+| Use Google Camera | [Install Google Camera](./wiki/camera.md) |
+| See what each update changed | [Updates and Fixes](./wiki/updates.md) |
+| Find wallpapers, the manual or useful apps | [Apps and Wallpapers](./wiki/resource-index.md) |
+| Get a quick answer | [Questions and Answers](./wiki/faq.md) |
 
-## Advanced (can erase or damage the phone)
+## Advanced (needs a computer, can erase or damage the phone)
 
-1. [Set up your computer](./wiki/tools.md)
-2. [Back up and restore](./wiki/backup-restore.md)
-3. [Unlock or relock the bootloader](./wiki/unlock.md)
-4. [Download and extract the firmware](./wiki/firmware-download.md): which files, how to join the parts, what the folder must contain
-5. [Flash stock firmware](./wiki/stock-rom.md), [root](./wiki/rooting.md) ([Magisk only](./wiki/root-magisk.md)), or [install a custom ROM](./wiki/custom-rom.md)
+| Goal | Follow this |
+| :--- | :--- |
+| Root the phone | [Root the Phone](./wiki/rooting.md) |
+| Update a phone that is rooted | [Update a Rooted Phone](./wiki/update-rooted.md) |
+| Remove root, or fix a bootloop after rooting | [Remove Root](./wiki/unroot.md) |
+| Install a custom ROM | [Install a Custom ROM](./wiki/custom-rom.md) |
+| Reinstall Nothing OS, or go to an older version | [Reinstall or Downgrade](./wiki/stock-rom.md) |
+| Go back to stock and lock the bootloader | [Go Back to Stock and Relock](./wiki/relock.md) |
+| Only unlock the bootloader | [Unlock the Bootloader](./wiki/unlock.md) |
 
 ## Need help?
 
@@ -69,7 +83,7 @@ Written and maintained by [Nikhil](https://github.com/yadavnikhil03).
 ## License
 This guide is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 Please attribute properly when sharing or adapting.  
-Material from Nothing Archive, including the screenshots in `wiki/images`, stays under CC BY-NC 4.0. This project is not affiliated with Nothing.
+Material from Nothing Archive, including the screenshots in `wiki/images` and the phone photo in `web-guide/assets/phone-back.webp`, stays under CC BY-NC 4.0. This project is not affiliated with Nothing.
 
 ##### CMF-Phone-2-Pro-Guide is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License.
 ##### You should have received a copy of the license along with this work. If not, see <https://creativecommons.org/licenses/by-nc-sa/4.0/>.

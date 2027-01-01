@@ -1,0 +1,1181 @@
+/* Animations for the steps where people get stuck. See demos.js. */
+
+.demo {
+  display: grid;
+  grid-template-columns: 292px minmax(0, 1fr);
+  gap: 16px 24px;
+  margin: 24px 0 20px;
+}
+
+.demo figcaption {
+  grid-column: 1 / -1;
+  font-weight: 800;
+}
+
+.demo.wide {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.d-stage {
+  position: relative;
+  height: 350px;
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #dedcd9, #b9b6b2);
+  color: #f2f2f2;
+  font-size: 13px;
+  line-height: 1.35;
+  user-select: none;
+}
+
+.d-stage.tall {
+  height: 486px;
+}
+
+.d-stage.close {
+  height: 400px;
+}
+
+.d-stage i,
+.d-stage em,
+.d-stage u {
+  font-style: normal;
+  text-decoration: none;
+}
+
+/* ---------- Captions and controls ---------- */
+
+.d-side {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.demo .d-side ol {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  counter-reset: scene;
+  list-style: none;
+}
+
+.demo .d-side li {
+  margin: 0;
+  padding: 7px 12px 7px 38px;
+  border-radius: 10px;
+  color: var(--muted);
+  counter-increment: scene;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.d-side li::before {
+  float: left;
+  margin-left: -26px;
+  font-weight: 800;
+  content: counter(scene);
+}
+
+.demo .d-side li.now {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.d-side li.now::before {
+  color: var(--accent-text);
+}
+
+.d-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.d-controls button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.d-controls button:hover:not(:disabled) {
+  background: #303030;
+}
+
+.d-controls button:disabled {
+  color: #808080;
+  cursor: default;
+}
+
+.d-controls .main {
+  min-width: 142px;
+  border: 2px solid var(--accent);
+}
+
+.d-controls span,
+.d-note {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.d-note {
+  margin-top: 10px;
+}
+
+/* Only the current caption shows when there is no room for the list. Screen readers still get all of them. */
+.demo.wide .d-side li:not(.now) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.demo.wide .d-side ol {
+  min-height: 62px;
+}
+
+/* ---------- Finger ---------- */
+
+.d-finger {
+  position: absolute;
+  top: -19px;
+  left: -19px;
+  z-index: 9;
+  width: 38px;
+  height: 38px;
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  border-radius: 50%;
+  background: rgba(190, 190, 190, 0.42);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4), 0 5px 14px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transition: translate 0.7s cubic-bezier(0.3, 0.1, 0.2, 1), opacity 0.25s;
+}
+
+.d-finger.shown {
+  opacity: 1;
+}
+
+.d-finger::after {
+  position: absolute;
+  inset: -4px;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  content: "";
+  opacity: 0;
+}
+
+.d-finger.tap {
+  animation: d-tap 0.3s ease-out;
+}
+
+.d-finger.tap::after {
+  animation: d-ring 0.45s ease-out;
+}
+
+@keyframes d-tap {
+  40% {
+    scale: 0.74;
+  }
+}
+
+@keyframes d-ring {
+  from {
+    opacity: 1;
+    transform: scale(0.5);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+/* ---------- Phone ---------- */
+
+.d-phone {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  width: 216px;
+  height: 454px;
+  margin-left: -108px;
+  border-radius: 32px;
+  background: linear-gradient(100deg, #6c6c6f, #343437 9%, #1f1f21 50%, #2f2f32 92%, #58585b);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.38), 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* The whole phone, small enough to leave room for the button names. */
+.d-phone.labelled {
+  top: 33px;
+  width: 134px;
+  height: 282px;
+  margin-left: -67px;
+  border-radius: 24px;
+}
+
+.labelled .d-screen {
+  border-width: 4px;
+  border-radius: 21px;
+}
+
+.labelled .d-camera {
+  width: 9px;
+  height: 9px;
+}
+
+/* Close enough to read a real screenshot. */
+.close .d-phone {
+  width: 264px;
+  height: 555px;
+  margin-left: -132px;
+  border-radius: 38px;
+}
+
+.close .d-screen {
+  border-radius: 35px;
+}
+
+.d-screen {
+  position: absolute;
+  inset: 3px;
+  overflow: hidden;
+  border: 5px solid #050505;
+  border-radius: 29px;
+  background: #0b0b0c;
+}
+
+.d-camera {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  z-index: 4;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #2b3346, #000000 60%);
+}
+
+.d-key {
+  position: absolute;
+  width: 5px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #5d5d60, #2a2a2c);
+  transition: translate 0.2s;
+}
+
+.d-volume {
+  top: 34%;
+  left: -4px;
+  height: 13.5%;
+}
+
+.d-volume-down {
+  top: 40.8%;
+  left: -4px;
+  height: 6.7%;
+}
+
+.d-power {
+  top: 37.4%;
+  right: -4px;
+  height: 6.8%;
+}
+
+.d-essential {
+  top: 51.2%;
+  right: -4px;
+  height: 5%;
+}
+
+.labelled .d-key {
+  width: 6px;
+}
+
+.d-key.held {
+  z-index: 3;
+  background: var(--accent);
+  animation: d-press 1.1s ease-in-out infinite;
+}
+
+.d-volume-down.held {
+  translate: 2px 0;
+}
+
+.d-power.held {
+  translate: -2px 0;
+}
+
+@keyframes d-press {
+  from,
+  to {
+    box-shadow: 0 0 0 2px var(--accent), 0 0 0 4px rgba(214, 64, 10, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 0 2px var(--accent), 0 0 0 9px rgba(214, 64, 10, 0.3);
+  }
+}
+
+.d-label {
+  position: absolute;
+  width: 57px;
+  color: #33302d;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.15;
+  transform: translateY(-50%);
+}
+
+.d-label.left {
+  right: calc(100% + 9px);
+  text-align: right;
+}
+
+.d-label.right {
+  left: calc(100% + 9px);
+}
+
+.d-label.on {
+  color: #8f2602;
+  font-weight: 800;
+}
+
+.d-label em {
+  display: table;
+  margin-top: 4px;
+  padding: 3px 5px;
+  border-radius: 5px;
+  background: #8f2602;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.d-label.left em {
+  margin-left: auto;
+}
+
+.d-label em:not(.in) {
+  display: none;
+}
+
+/* ---------- Phone screens ---------- */
+
+.d-layer {
+  position: absolute;
+  inset: 0;
+  padding: 34px 9px 0;
+  background: #0b0b0c;
+  opacity: 0;
+  transition: opacity 0.3s;
+  visibility: hidden;
+}
+
+.d-layer.in {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Status bar: time and battery. */
+.d-layer:not(.d-off, .d-over, .d-recovery, :has(.d-shot))::before {
+  position: absolute;
+  top: 9px;
+  left: 18px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  content: "9:41";
+}
+
+.d-layer:not(.d-off, .d-over, .d-recovery, :has(.d-shot))::after {
+  position: absolute;
+  top: 10px;
+  right: 18px;
+  width: 17px;
+  height: 9px;
+  border: 1px solid #ffffff;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #ffffff 70%, transparent 70%) content-box;
+  box-sizing: border-box;
+  padding: 1px;
+  content: "";
+}
+
+.d-layer h6 {
+  margin: 4px 7px 10px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.d-row,
+.d-card,
+.d-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 42px;
+  margin-bottom: 4px;
+  padding: 7px 11px;
+  border-radius: 12px;
+  background: #1d1d20;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.d-row b,
+.d-card b,
+.d-banner b {
+  display: block;
+  font-weight: 700;
+}
+
+.d-row span,
+.d-card span,
+.d-banner span {
+  display: block;
+  color: #b9b9bd;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.d-row.on {
+  background: #3a2016;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.d-banner {
+  justify-content: flex-start;
+  min-height: 96px;
+  background: linear-gradient(120deg, #77777c, #3b3b40);
+}
+
+.d-stage .d-banner img {
+  flex: none;
+  width: 54px;
+  height: 84px;
+  object-fit: cover;
+}
+
+.d-banner span {
+  color: #e4e4e6;
+}
+
+.d-card {
+  min-height: 58px;
+  border-radius: 16px;
+}
+
+.d-card u,
+.d-dialog u {
+  color: #8fd3c4;
+  font-weight: 800;
+}
+
+.d-card u {
+  padding: 7px 12px;
+  border-radius: 99px;
+  background: #1f4f45;
+  color: #d5fff5;
+}
+
+.d-card em {
+  font-size: 20px;
+}
+
+.d-toggle {
+  flex: none;
+  width: 34px;
+  height: 20px;
+  border-radius: 99px;
+  background: #4a4a4f;
+  transition: background 0.3s;
+}
+
+.d-toggle::after {
+  display: block;
+  width: 14px;
+  height: 14px;
+  margin: 3px;
+  border-radius: 50%;
+  background: #ffffff;
+  content: "";
+  transition: translate 0.3s;
+}
+
+.d-toggle.on {
+  background: var(--accent);
+}
+
+.d-toggle.on::after {
+  translate: 14px 0;
+}
+
+.d-toast {
+  position: absolute;
+  top: 262px;
+  left: 50%;
+  z-index: 3;
+  padding: 8px 14px;
+  border-radius: 99px;
+  background: #f0f0f0;
+  color: #141414;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 0.25s;
+  white-space: nowrap;
+}
+
+.d-toast.in:not(:empty) {
+  opacity: 1;
+}
+
+.d-over {
+  z-index: 2;
+  display: grid;
+  align-items: center;
+  padding: 0 11px 130px;
+  background: rgba(0, 0, 0, 0.62);
+}
+
+.d-dialog {
+  padding: 15px;
+  border-radius: 20px;
+  background: #2b2b30;
+}
+
+.d-dialog > b {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+
+.d-dialog > span {
+  color: #c4c4c8;
+  font-size: 12px;
+}
+
+.d-dialog p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.d-dialog small {
+  display: none;
+  color: #8fd3c4;
+  font-size: 12px;
+}
+
+.d-dialog small.in {
+  display: block;
+}
+
+.d-dialog div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+  margin-top: 14px;
+}
+
+.d-check,
+.d-radio {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #a5a5ab;
+  border-radius: 4px;
+}
+
+.d-radio {
+  border-radius: 50%;
+}
+
+.on > .d-check {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.on > .d-check::after {
+  display: block;
+  width: 4px;
+  height: 8px;
+  margin: 0 auto;
+  border: solid #0a0a0a;
+  border-width: 0 2px 2px 0;
+  content: "";
+  transform: rotate(42deg);
+}
+
+.on > .d-radio {
+  border: 5px solid #8fd3c4;
+}
+
+.d-off {
+  padding: 0;
+  background: #000000;
+}
+
+.d-logo {
+  position: absolute;
+  top: 36%;
+  width: 100%;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+.d-mode {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  color: #d8d8d8;
+  font-size: 13px;
+  text-align: center;
+}
+
+.labelled .d-mode {
+  top: 53%;
+}
+
+.d-confirm {
+  padding: 84px 9px 0;
+}
+
+.d-confirm b {
+  display: block;
+  margin-bottom: 12px;
+  color: #b9b9bd;
+  font-weight: 500;
+}
+
+.d-confirm p {
+  margin-bottom: 6px;
+  padding: 10px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.d-confirm p.on {
+  background: #f2f2f2;
+  color: #0a0a0a;
+  font-weight: 800;
+}
+
+.d-home {
+  background: linear-gradient(170deg, #33415c, #16181f 70%);
+}
+
+.d-clock {
+  margin-top: 26px;
+  font-size: 34px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.d-log pre,
+.d-recovery pre {
+  margin: 0 6px 12px;
+  color: #d4d4d4;
+  font-family: Consolas, "Space Mono", monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.d-layer [data-in]:not(.in):not(.d-toast) {
+  display: none;
+}
+
+.d-stage .good {
+  color: #7fe3ab;
+}
+
+.d-recovery {
+  background: #101014;
+}
+
+.d-menu p {
+  padding: 9px 10px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.d-menu p.on {
+  background: #0f766e;
+}
+
+/* Real screenshots, cropped to the phone. */
+.d-shot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.d-stage .d-shot img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1080 / 2412;
+  border-radius: 0;
+}
+
+.d-spot {
+  position: absolute;
+}
+
+.d-load {
+  position: absolute;
+  top: 19.3%;
+  left: 2.6%;
+  width: 94.8%;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--accent);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.d-load.on {
+  opacity: 1;
+  transform: scaleX(1);
+  transition: transform 4.4s linear;
+}
+
+.d-dialer {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0 14px 16px;
+  text-align: center;
+}
+
+.d-number {
+  min-height: 54px;
+  font-size: 23px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.d-stage kbd {
+  padding: 0;
+  background: none;
+  font: inherit;
+}
+
+.d-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px 9px;
+}
+
+.d-keypad span {
+  padding: 9px 0;
+  border-radius: 99px;
+  background: #232327;
+  font-size: 20px;
+  font-weight: 700;
+  transition: background 0.25s;
+}
+
+.d-keypad .hit {
+  background: var(--accent);
+  color: #0a0a0a;
+  transition: none;
+}
+
+.d-call {
+  display: block;
+  width: 74px;
+  height: 42px;
+  margin: 12px auto 0;
+  border-radius: 99px;
+  background: #2f8f55;
+  opacity: 0.55;
+}
+
+.d-cam {
+  padding: 0;
+  background: #000000;
+}
+
+.d-viewfinder {
+  position: absolute;
+  inset: 44px 0 158px;
+  background:
+    radial-gradient(circle at 72% 30%, #fff3d0 0 17px, rgba(255, 226, 160, 0.5) 19px, transparent 60px),
+    linear-gradient(172deg, transparent 62%, #24402f 62.5%),
+    linear-gradient(188deg, transparent 54%, #4c6b58 54.5%),
+    linear-gradient(#7fa6c9, #f0c9a0 62%);
+}
+
+.d-zoom {
+  position: absolute;
+  bottom: 126px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  font-size: 12px;
+}
+
+.d-shutter {
+  position: absolute;
+  bottom: 54px;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0 9px;
+}
+
+.d-shutter .thumb,
+.d-shutter .flip {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #3a3a40;
+}
+
+.d-shutter .flip::after {
+  display: block;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  margin: 7px;
+  border: 2px solid #ffffff;
+  border-right-color: transparent;
+  border-radius: 50%;
+  content: "";
+}
+
+.d-shutter .release {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border: 4px solid #000000;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px #ffffff;
+}
+
+.d-shutter .gap {
+  flex: 1;
+  height: 44px;
+  margin: 0 5px;
+  border: 2px dashed transparent;
+  border-radius: 10px;
+}
+
+.d-shutter .gap.on {
+  border-color: var(--accent);
+  background: rgba(255, 95, 31, 0.28);
+}
+
+.d-modes {
+  position: absolute;
+  bottom: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  color: #b9b9bd;
+  font-size: 12px;
+}
+
+.d-modes b {
+  color: #ffffff;
+}
+
+/* ---------- Computer windows ---------- */
+
+.d-window {
+  position: absolute;
+  inset: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #0c0c0c;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+
+.d-window[data-in] {
+  opacity: 0;
+  transition: opacity 0.25s;
+  visibility: hidden;
+}
+
+.d-window[data-in].in {
+  opacity: 1;
+  visibility: visible;
+}
+
+.d-titlebar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 13px;
+  height: 31px;
+  padding: 0 13px;
+  background: #2b2b2b;
+  font-size: 12px;
+}
+
+.d-titlebar span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.d-titlebar i {
+  width: 9px;
+  height: 9px;
+  border: 1px solid #cfcfcf;
+}
+
+.d-titlebar i:first-of-type {
+  height: 0;
+  border-width: 0 0 1px;
+}
+
+.d-titlebar i:last-of-type {
+  border: 0;
+  background: linear-gradient(45deg, transparent 45%, #cfcfcf 45% 55%, transparent 55%), linear-gradient(-45deg, transparent 45%, #cfcfcf 45% 55%, transparent 55%);
+}
+
+.d-window-body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* New lines push the old ones up, like in a real terminal. */
+.terminal .d-window-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 12px 14px;
+  color: #cccccc;
+  font-family: "Cascadia Mono", Consolas, "Space Mono", monospace;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.terminal p {
+  flex: none;
+  overflow-wrap: anywhere;
+}
+
+.terminal p:not(.in) {
+  display: none;
+}
+
+.terminal .prompt kbd:not(:empty) {
+  margin-left: 4px;
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #0a0a0a;
+  font-weight: 700;
+}
+
+.terminal mark {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #1f6b43;
+  color: #ffffff;
+}
+
+.terminal mark.bad {
+  background: #a3281c;
+}
+
+.terminal mark.wait {
+  background: #7a5410;
+}
+
+.explorer .d-window-body {
+  padding: 8px;
+  background: #191919;
+}
+
+.d-file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 6px;
+}
+
+.d-file i {
+  flex: none;
+  width: 15px;
+  height: 19px;
+  border-radius: 2px;
+  background: linear-gradient(225deg, #8d8d8d 5px, #e9e9e9 5px);
+}
+
+.d-file i.script {
+  background: linear-gradient(#4aa3df 5px, #e9e9e9 5px);
+}
+
+.d-file span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.d-file em {
+  color: #a8a8a8;
+  font-size: 12px;
+}
+
+.d-file.on {
+  background: #3a2016;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.d-file[data-drop].on {
+  animation: d-drop 0.9s 0.5s ease-out backwards;
+}
+
+@keyframes d-drop {
+  from {
+    opacity: 0;
+    transform: translate(120px, 150px);
+  }
+}
+
+/* A computer and a phone side by side. */
+.d-window.terminal:not([data-in]):not(.large) {
+  inset: 18px 262px 18px 22px;
+}
+
+.d-window + .d-phone {
+  right: 24px;
+  left: auto;
+  margin: 0;
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 760px) {
+  .demo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .demo .d-side li:not(.now) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .demo .d-side ol {
+    min-height: 86px;
+    align-content: start;
+  }
+
+  .d-controls button {
+    flex: 1;
+    padding: 0 8px;
+  }
+
+  .d-controls .main {
+    min-width: 0;
+  }
+
+  .d-controls span {
+    flex: none;
+  }
+
+  .d-window {
+    inset: 12px 10px;
+  }
+
+  .terminal .d-window-body {
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .d-window.terminal:not([data-in]):not(.large) {
+    inset: 10px 10px auto;
+    height: 176px;
+  }
+
+  .d-stage:has(.d-window + .d-phone) {
+    height: 470px;
+  }
+
+  .d-window + .d-phone {
+    top: 198px;
+    right: 50%;
+    margin-right: -108px;
+  }
+}
+
+@media (max-width: 360px) {
+  .d-controls {
+    gap: 6px;
+  }
+
+  .d-controls button {
+    padding: 0 5px;
+    font-size: 14px;
+  }
+
+  .d-controls span {
+    flex: 1 0 100%;
+  }
+}
+
+/* Very small screens: a smaller phone keeps the button names readable. */
+@container (max-width: 285px) {
+  .d-label {
+    font-size: 12px;
+  }
+
+  .d-phone.labelled {
+    top: 52px;
+    width: 112px;
+    height: 236px;
+    margin-left: -61px;
+  }
+
+  .labelled .d-logo {
+    font-size: 24px;
+  }
+
+  .d-confirm {
+    padding: 52px 4px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .d-stage *,
+  .d-stage *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

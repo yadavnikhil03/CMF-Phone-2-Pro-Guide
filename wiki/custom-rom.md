@@ -1,87 +1,111 @@
 # Install a Custom ROM
 
-> - These are the archive's general steps, with the parts that apply to this phone (**Galaga**). **Your ROM maintainer's instructions come first.**
-> - You need an [unlocked bootloader](unlock.md). The first install **erases everything**.
-> - Make a [data backup and, if rooted, a partition backup](backup-restore.md) first.
+This replaces Nothing OS with another system. **Your ROM maintainer's instructions come first.** These are the archive's general steps, with the parts that apply to this phone (**Galaga**).
 
-Look for ROMs in the archive's [CMF Phone 2 Pro channel](https://telegram.me/s/CMFPhone2GlobalUpdates?q=%23ROM+%23Galaga). The archive notes that such searches can be empty when nothing is maintained yet.
-
-## Which type do you have?
-
-| The zip contains | Type | Go to |
+| Computer | Erases the phone | You also need |
 | :--- | :--- | :--- |
-| `payload.bin` | Recovery / sideload ROM | [Sideload steps](#sideload-rom-clean-install) |
-| Many `.img` files | Fastboot ROM | [Fastboot steps](#fastboot-rom) |
+| Needed | **Yes, everything** | A ROM made for Galaga |
 
-## Sideload ROM: clean install
+> **Already rooted?** [Back up your partitions](partition-backup.md) before you start. They protect your IMEI, signal and fingerprint.
 
-**You need** the ROM zip, its `vendor_boot.img`, and GApps if the ROM is labelled *Vanilla*. Coming from stock, also download [super_empty_galaga.img](https://archive.org/download/nothing-archive/spike0en/fullota/galaga/super_empty_galaga.img).
+## Step 1: Unlock the bootloader
 
-1. Enter the bootloader and flash the ROM's recovery, which is in `vendor_boot` on this phone:
+<!-- include: unlock.md -->
+Do all steps in [Unlock the Bootloader](unlock.md), then come back here. It includes setting up the computer and the backup.
+<!-- /include -->
 
-   ```bash
-   adb reboot bootloader
-   fastboot flash vendor_boot vendor_boot.img
-   fastboot reboot fastboot
-   ```
+## Step 2: Choose a ROM and check its type
 
-2. **Only when coming from stock**, and only while the phone shows the custom ROM's *fastbootd* screen:
+Look in the archive's [CMF Phone 2 Pro channel](https://telegram.me/s/CMFPhone2GlobalUpdates?q=%23ROM+%23Galaga). The archive notes that such searches can be empty when nothing is maintained yet.
 
-   ```bash
-   fastboot wipe-super super_empty_galaga.img
-   ```
+Open the downloaded zip and look inside:
 
-   > After this command there is no system on the phone. **Don't restart into the system** until the ROM is installed.
+- **It contains `payload.bin`:** continue with the next step.
+- **It contains many `.img` files:** use [Install a Fastboot ROM](custom-rom-fastboot.md) instead.
 
-3. Go to recovery:
+## Step 3: Download the other files
+
+Put them all in the same folder as the ROM zip:
+
+- The ROM's own **`vendor_boot.img`**.
+- **GApps**, if the ROM is labelled *Vanilla*.
+- **[super_empty_galaga.img](https://archive.org/download/nothing-archive/spike0en/fullota/galaga/super_empty_galaga.img)**, if you come from stock Nothing OS.
+
+## Step 4: Flash the ROM's recovery
+
+On this phone it is in `vendor_boot`. Open a terminal in the folder and run:
+
+```bash
+adb reboot bootloader
+fastboot flash vendor_boot vendor_boot.img
+fastboot reboot fastboot
+```
+
+Did unlocking just erase the phone? Turn [USB debugging](tools.md) on again first.
+
+## Step 5: Clear the stock system (only when coming from stock)
+
+Already on a custom ROM? Skip this step.
+
+Do this only while the phone shows the custom ROM's *fastbootd* screen:
+
+```bash
+fastboot wipe-super super_empty_galaga.img
+```
+
+> After this command there is no system on the phone. **Don't restart into the system** until the ROM is installed.
+
+## Step 6: Erase the data
+
+1. Go to recovery:
 
    ```bash
    fastboot reboot recovery
    ```
 
-4. On the phone: **Factory Reset > Format data / factory reset**.
-5. On the phone: **Apply Update > Apply from ADB**. On the computer:
+2. On the phone, choose **Factory Reset > Format data / factory reset**.
+
+## Step 7: Install the ROM
+
+1. On the phone, choose **Apply Update > Apply from ADB**.
+2. On the computer, run this with the real name of your ROM file:
 
    ```bash
    adb sideload rom.zip
    ```
 
-6. If asked about more packages: for a *Vanilla* ROM choose **Yes**, restart recovery and run `adb sideload gapps.zip`. Otherwise choose **No**.
-7. **Format data** once more, then choose **Reboot system now**.
+**Stuck at 47%?** Probably not. The computer often stops near 47% and may show `Total xfer: 1.00x` or `failed to read command: Success`. Trust the **phone's** screen and look for `exit status 0`.
 
-### Is it stuck at 47%?
+<!-- demo: sideload -->
 
-Probably not. The computer often stops near **47%** and may show `Total xfer: 1.00x` or `failed to read command: Success`. That is normal. Trust the **phone's** screen and look for `exit status 0`.
+## Step 8: Answer the question about more packages
 
-### Error 7 (kInstallDeviceOpenError)
+- **Your ROM is *Vanilla* and you want Google apps:** choose **Yes**, restart recovery and run `adb sideload gapps.zip`.
+- **Otherwise:** choose **No**.
 
-This can happen when you switch ROMs. The archive's fix is to flash the `super_empty` image, as in step 2.
+## Step 9: Erase the data again and start
 
-### Sideload keeps failing
+Choose **Factory Reset > Format data / factory reset** once more, then **Reboot system now**.
 
-Install any Fastboot ROM for this phone first. Then flash the recovery of the ROM you want and sideload it again.
+## Done
 
-## Fastboot ROM
+The phone starts into the new ROM.
 
-Some of these need a specific Nothing OS firmware version first, so read the ROM's notes. In bootloader mode:
+**Don't relock the bootloader** while a custom ROM is installed: it may brick the phone. To go back, follow [Reinstall Nothing OS](stock-rom.md) or [Go Back to Stock and Relock](relock.md).
 
-```bash
-fastboot -w update rom.zip
-```
+## If it doesn't work
 
-`-w` **erases your data**. To update the same ROM and keep data, leave it out, but only if the maintainer says that is supported.
+| Problem | What to do |
+| :--- | :--- |
+| Sideload stops at 47% | Usually normal. Look at the phone's screen for `exit status 0` |
+| Error 7 (`kInstallDeviceOpenError`) | This can happen when you switch ROMs. The archive's fix is to flash the `super_empty` image, as in *Clear the stock system* |
+| Sideload keeps failing | Install any [Fastboot ROM](custom-rom-fastboot.md) for this phone first. Then flash the recovery of the ROM you want and sideload it again |
+| No signal or fingerprint | [Fix Lost Signal or Fingerprint](partition-restore.md) |
+| The phone won't start | [Reinstall Nothing OS](stock-rom.md) |
 
-## Update a custom ROM
+## Update a custom ROM later
 
 Use its built-in updater, or **Apply from ADB** in recovery. If the maintainer doesn't say updating without a wipe is supported, do a clean install.
-
-## Can I relock the bootloader afterwards?
-
-No, not while a custom ROM is installed: it may brick the phone. [Return to stock first](unlock.md#relock-the-bootloader).
-
-## Go back to Nothing OS
-
-[Flash stock firmware](stock-rom.md) with a data wipe.
 
 ---
 

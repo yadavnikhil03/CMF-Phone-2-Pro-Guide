@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CMF Phone 2 Pro Web Guide</title>
-  <meta name="description" content="Simple step-by-step help for the CMF Phone 2 Pro: fixes, updates, firmware, recovery and rooting.">
+  <title>CMF Phone 2 Pro Guide</title>
+  <meta name="description" content="Choose what you need and follow one set of steps from start to finish: fixes, updates, recovery, root and more for the CMF Phone 2 Pro.">
   <meta name="theme-color" content="#0a0a0a">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="CMF Phone 2 Pro Web Guide">
-  <meta property="og:description" content="Simple step-by-step help: fixes, updates, firmware, recovery and rooting.">
+  <meta property="og:title" content="CMF Phone 2 Pro Guide">
+  <meta property="og:description" content="Choose what you need and follow one set of steps from start to finish.">
   <meta property="og:image" content="assets/og-preview.svg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -18,101 +18,40 @@
   <meta property="og:image:height" content="1080">
   <meta property="og:image:alt" content="CMF Phone 2 Pro web guide square mobile preview card">
   <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:title" content="CMF Phone 2 Pro Web Guide">
-  <meta property="twitter:description" content="Simple step-by-step help: fixes, updates, firmware, recovery and rooting.">
+  <meta property="twitter:title" content="CMF Phone 2 Pro Guide">
+  <meta property="twitter:description" content="Choose what you need and follow one set of steps from start to finish.">
   <meta property="twitter:image" content="assets/og-preview.svg">
   <meta property="twitter:image:alt" content="CMF Phone 2 Pro web guide preview">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ff5f1f'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="demos.css">
 </head>
 <body>
-  <div class="grain"></div>
   <header class="topbar">
-    <div class="brand">
-      <span class="dot"></span>
-      <span>CMF WEB GUIDE</span>
-    </div>
+    <a class="brand" href="#/">CMF Phone 2 Pro Guide</a>
     <div class="topbar-actions">
-      <div class="lang-switch" id="langSwitch">
-        <button class="lang active" data-lang="en">EN</button>
-        <button class="lang" data-lang="hi">HI</button>
+      <button type="button" class="text-button" id="searchButton">Search</button>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-label="English">EN</button>
+        <button type="button" data-lang="hi" aria-label="Hinglish">HI</button>
       </div>
-      <button id="resetAll" class="ghost">Reset Progress</button>
     </div>
   </header>
 
-  <main class="layout">
-    <section class="hero card">
-      <p class="eyebrow" id="eyebrowText">YOUR CMF PHONE 2 PRO HELPER</p>
-      <h1 id="heroTitle">What do you need?<br>We'll do it step by step.</h1>
-      <p class="sub" id="heroSub">Pick what fits and follow the steps. Most problems need no computer and no root.</p>
-      <div class="hero-strip">
-        <div class="hero-chip">
-          <span class="chip-label" id="totalGuidesLabel">Total Guides</span>
-          <strong id="totalGuidesStat">0</strong>
-        </div>
-        <div class="hero-chip">
-          <span class="chip-label" id="globalProgressLabel">Overall Progress</span>
-          <strong id="globalProgressStat">0%</strong>
-        </div>
-        <div class="hero-chip">
-          <span class="chip-label" id="activePathLabel">Active Path</span>
-          <strong id="activePathStat">I have a problem</strong>
-        </div>
-      </div>
-      <div class="goal-grid" id="goalGrid">
-        <button class="goal active" data-goal="starter">I have a problem</button>
-        <button class="goal" data-goal="ota">Update my phone</button>
-        <button class="goal" data-goal="features">Everyday features</button>
-        <button class="goal" data-goal="repair">Phone won't start</button>
-        <button class="goal" data-goal="stock">Reinstall or downgrade</button>
-        <button class="goal" data-goal="root">Root or custom ROM</button>
-      </div>
-    </section>
-
-    <section class="decision card">
-      <div class="decision-head">
-        <h2 id="decisionTitle">Smart Start</h2>
-        <span class="pill" id="decisionPill">Answer 3 quick questions</span>
-      </div>
-      <p id="decisionQuestion" class="decision-question"></p>
-      <div class="decision-actions">
-        <button id="decisionYes" class="choice">Yes</button>
-        <button id="decisionNo" class="choice">No</button>
-      </div>
-      <p id="decisionResult" class="decision-result"></p>
-      <button id="applyDecision" class="btn primary" hidden>Use this path</button>
-    </section>
-
-    <section class="route card">
-      <div class="route-head">
-        <h2 id="pathHeading">Recommended Path</h2>
-        <span id="progressStat" class="pill">0 / 0 complete</span>
-      </div>
-      <div class="route-tools">
-        <input id="stepFilter" class="step-filter" type="search" placeholder="Search steps or file names">
-        <button id="toggleDoneOnly" class="ghost">Show done only: Off</button>
-      </div>
-      <div id="stepList" class="step-list"></div>
-    </section>
-
-    <section class="panel card">
-      <h3 id="quickHeading">Quick Access</h3>
-      <div id="quickLinks" class="quick-links"></div>
-    </section>
-
-    <section class="viewer card">
-      <div class="viewer-head">
-        <h3 id="previewHeading">Guide Preview</h3>
-        <a id="openRaw" class="ghost linkish" href="https://github.com/yadavnikhil03/CMF-Phone-2-Pro-Guide/blob/main/wiki/landing.md" target="_blank" rel="noopener">Open full page</a>
-      </div>
-      <article id="markdownView" class="markdown-view">Select a step and click Preview to load guide content here.</article>
-    </section>
+  <main id="app" tabindex="-1">
+    <noscript>
+      <h1>This page needs JavaScript</h1>
+      <p>You can read the same guide <a href="https://github.com/yadavnikhil03/CMF-Phone-2-Pro-Guide/blob/main/wiki/landing.md">on GitHub</a>.</p>
+    </noscript>
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <footer class="footer" id="footer"></footer>
+
+  <script src="vendor/marked.umd.js"></script>
+  <script src="demos.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

@@ -1,39 +1,23 @@
-# Recovery and Unbricking
+# Phone Won't Start or Keeps Restarting
 
-Find the line that matches your phone. Start with the gentlest fix.
+**What happened just before the problem began?** Choose one. Each link is a complete set of steps.
 
-| What you see | Try this |
-| :--- | :--- |
-| Starts, but an app makes it unstable | [Safe mode](#safe-mode) |
-| Restarts forever after rooting | [Put back the stock boot image](#bootloop-after-rooting) |
-| Restarts forever after flashing, or stuck at the logo | [Flash stock firmware](stock-rom.md) (needs an unlocked bootloader) |
-| Won't start and the bootloader is **locked** | [Support and Repair](support-and-repair.md) |
-| No screen and not detected in bootloader mode | [Hard brick](#hard-brick-last-resort) |
+- [I had just rooted it](unroot.md)
+- [I had just flashed something else, or I use a custom ROM](stock-rom.md)
+- [It starts, but it crashes or restarts while I use it](safe-mode.md)
+- [Nothing. I never unlocked or modified it](support-and-repair.md)
+- [The screen stays black and a computer can't find it](#hard-brick-last-resort)
 
-## Reach bootloader mode
+> **Not sure if the bootloader is unlocked?** An unlocked phone shows an **Orange State** warning each time it starts. If yours is locked and won't start, go to [Support and Repair](support-and-repair.md): flashing from a computer won't work.
 
-- From a working phone: `adb reboot bootloader`
-- From a phone that won't start: hold **Power + Volume Down**, and let go of Power when the logo appears.
+## How to reach bootloader mode
+
+- **Phone won't start:** hold **Power + Volume Down**, and let go of Power when the logo appears.
+- **Phone works:** connect it to the computer and run `adb reboot bootloader`.
 
 Check the connection with `fastboot devices`.
 
-## Safe mode
-
-Safe mode helps you see whether an app you installed causes the problem. The archive links to [this safe mode walkthrough](https://www.hardreset.info/devices/nothing/nothing-phone-2/safe-mode/). It was written for the Nothing Phone (2), so small details may differ.
-
-## Bootloop after rooting
-
-This usually means the patched image didn't match your build.
-
-1. [Download the `-image-boot` file](firmware-download.md) for **exactly** the build on your phone and extract it.
-2. Enter bootloader mode and run:
-
-   ```bash
-   fastboot flash init_boot init_boot.img
-   fastboot reboot
-   ```
-
-If that doesn't help, [flash stock firmware](stock-rom.md).
+<!-- demo: bootloader-keys -->
 
 ## About recovery mode
 
@@ -43,7 +27,7 @@ If that doesn't help, [flash stock firmware](stock-rom.md).
 
 ## Hard brick (last resort)
 
-Only read on if [flashing stock firmware](stock-rom.md) is impossible.
+Only read on if [reinstalling Nothing OS](stock-rom.md) is impossible.
 
 - If the phone is under warranty or you are unsure, choose the [official service](support-and-repair.md).
 - This phone uses a **MediaTek** chip. Guides about Qualcomm **EDL, 9008 or Firehose** are not for it.

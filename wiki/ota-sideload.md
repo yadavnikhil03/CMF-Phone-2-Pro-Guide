@@ -2,19 +2,30 @@
 
 Use this when an update hasn't reached you yet, or when the normal update keeps failing.
 
-**You don't need a computer, root or an unlocked bootloader, and your data is not meant to be wiped.** A backup is still wise.
+| Computer | Erases the phone | You also need |
+| :--- | :--- | :--- |
+| Not needed | No, but a backup is still wise | Wi-Fi and a charged battery |
 
-> **Is this safe?** The updater only accepts packages signed by Nothing and checks each file before installing. With a **locked bootloader**, the archive states that an official OTA zip can't brick your phone. Only use files from the archive.
+> **Rooted, or changed any partition?** Use [Update a Rooted Phone](update-rooted.md) instead. This flow will fail until you undo the changes.
 
-> **Rooted, or changed any partition?** Do [Undo changes before updating](#rooted-phones-undo-changes-first) first.
+<details>
+<summary>Is this safe?</summary>
+
+The updater only accepts packages signed by Nothing and checks each file before installing. With a **locked bootloader**, the archive states that an official OTA zip can't brick your phone. Only use files from the archive.
+
+</details>
 
 ## Step 1: Find your build number
 
-Open **Settings > System > About phone**, or tap the device banner at the top of Settings. Note the **Build number**, for example `Galaga_B4.1-260928-1137`. Ignore endings such as `IND`, `EEA` or `TUR`.
+Open **Settings > About phone** (or **Settings > System > About phone**) and tap the device banner. Note the **Build number**, for example `Galaga_B4.1-260928-1137`. Ignore endings such as `IND`, `EEA` or `TUR`.
+
+<!-- demo: build-number -->
 
 ## Step 2: Download the matching file
 
-An update file only works from the **exact build it was made for**. Find your build in the first column and tap the links **on your phone**, in order.
+An update file only works from the **exact build it was made for**. Find your build and tap the links **on your phone**, in order.
+
+<!-- picker: Which build is on your phone now? -->
 
 | Your build now | Install these, in this order |
 | :--- | :--- |
@@ -35,13 +46,18 @@ An update file only works from the **exact build it was made for**. Find your bu
 | `Galaga_V3.2-250507-1139` | [V3.2-250903-2153](https://android.googleapis.com/packages/ota-api/package/7e45972eba5847663234b8d40729bab2be7c6855.zip) → [V3.2-251103-2121](https://android.googleapis.com/packages/ota-api/package/4d82ecba33cb1ec6127426051c95f5f15a531fce.zip) → [B4.1-260415-1710](https://android.googleapis.com/packages/ota-api/package/18b9fd4d0a027ba35c7d549ab9efd4256159c208.zip) → [B4.1-260812-1729](https://android.googleapis.com/packages/ota-api/package/261736f1b93527c68dc67c17e7e610f3d4c98553.zip) → [B4.1-261028-1604](https://android.googleapis.com/packages/ota-api/package/d396449572c08239308109be82dc85d9ffa2501b.zip) |
 | `Galaga_V3.2-250425-1517` or older | The [Full OTA of V3.2-250507-1139](https://android.googleapis.com/packages/ota-api/package/2800780fa49032a870618ec026097f5a09aa805b.zip) ([mirror](https://archive.org/download/nothing-archive/spike0en/fullota/galaga/Galaga_V3.2-250507-1139.zip)), then follow the row above |
 
-*More than one link? Install the first, restart, check your build number, then install the next.*
+**More than one link?** Install the first file with the steps that follow, then come back here for the next one.
+
+The file has a long random name such as `4b31c3f2...zip`. That is normal. **Don't unzip it.**
+
+<details>
+<summary>My build isn't listed, or I want to check for something newer</summary>
 
 This table was built on 25 December 2026. For anything newer, look at the [live firmware page](https://nothingarchive.tech/docs/firmware#galaga). In the **Incremental / Delta OTA** column, the build on the **left** of the arrow must be yours and the link is the build you will get.
 
 ![How to read the table: your current build is on the left of the arrow. The example shows a Phone (2)](images/pick-the-right-ota.jpg)
 
-The file has a long random name such as `4b31c3f2...zip`. That is normal. **Don't unzip it.**
+</details>
 
 ## Step 3: Open the hidden updater
 
@@ -60,6 +76,8 @@ It opens by itself. You will see one of these two screens:
 
 **Nothing happens when you dial?** The code may not work if the Nothing Beta Updater app is installed. Open **Settings > System > Update to Beta version** instead.
 
+<!-- demo: open-updater -->
+
 ## Step 4: Choose the file and install
 
 Pick the `.zip` from your **Download** folder. Then:
@@ -73,9 +91,19 @@ Pick the `.zip` from your **Download** folder. Then:
 
 Let it finish. Tap **Reboot** when asked, or wait for the phone to restart.
 
-## Step 5: Check that it worked
+<!-- demo: install-update -->
 
-Look at the build number again. It should be the new one. The phone may feel warm and use more battery during the update. Nothing's own release notes say this returns to normal afterwards.
+## Step 5: Check your build number again
+
+Look at **Settings > About phone** again. It should show the new build.
+
+**Was there another file to install?** Go back to *Download the matching file* and continue with the next one.
+
+## Done
+
+Your phone is on the build you chose. It may feel warm and use more battery at first. Nothing's own release notes say this returns to normal.
+
+See [what changed in each update](updates.md).
 
 ## If it doesn't work
 
@@ -83,41 +111,10 @@ Look at the build number again. It should be the new one. The phone may feel war
 | :--- | :--- |
 | File not found, or "unknown error" | Use **Browse** and select the file yourself |
 | Browse doesn't help either | Create a folder called `ota` in internal storage, move the `.zip` there, and reopen the updater. It scans that folder |
-| Update refuses to install | Check that your current build exactly matches the left side of the arrow. Then download the file again |
-| It fails and you are rooted | [Undo your changes first](#rooted-phones-undo-changes-first) |
-| It keeps failing | The archive suggests a Full OTA of the target build. For this phone only `V3.2-250507-1139` has an official one, and it can't reliably downgrade. On newer builds, the remaining option is [flashing stock firmware](stock-rom.md), which needs an unlocked bootloader and normally wipes the phone. [Ask support](support-and-repair.md) before going that far |
-| You want an **older** version | Updates only go forward. See [Flash Stock Firmware](stock-rom.md) |
-
-## Rooted phones: undo changes first
-
-Updates check every partition. If one was changed, for example by root, the update stops.
-
-1. Get the `-image-boot` file for the build you are on **now**: [Download and Extract](firmware-download.md).
-2. Connect the phone to your computer and run:
-
-   ```bash
-   adb reboot bootloader
-   ```
-
-3. Flash back **only what you changed**. On this MediaTek phone the archive lists `init_boot`, `vbmeta` and `lk`:
-
-   ```bash
-   fastboot flash init_boot init_boot.img
-   fastboot flash vbmeta vbmeta.img
-   fastboot flash --slot=all lk lk.img
-   ```
-
-   - Rooted with Magisk or KernelSU only? You changed `init_boot`.
-   - `lk.img` is in the `-image-firmware` file, not in `-image-boot`.
-   - Flashed a custom recovery? Also run `fastboot flash vendor_boot vendor_boot.img`.
-
-4. Restart and update normally. If that fails, use the steps above:
-
-   ```bash
-   fastboot reboot
-   ```
-
-5. Want root again? Patch the `init_boot.img` of the **new** build. Your modules stay. See [Rooting](rooting.md).
+| Update refuses to install | Check that your current build is exactly the one you chose under *Download the matching file*. Then download the file again |
+| It fails and you are rooted | [Update a Rooted Phone](update-rooted.md) |
+| You want an **older** version | Updates only go forward. See [Reinstall or Downgrade](stock-rom.md) |
+| It keeps failing | [Ask support](support-and-repair.md) first. The last option is [reinstalling Nothing OS from a computer](stock-rom.md), which needs an unlocked bootloader and normally wipes the phone. The archive also suggests a Full OTA, but for this phone only `V3.2-250507-1139` has an official one, and it can't reliably downgrade |
 
 ---
 

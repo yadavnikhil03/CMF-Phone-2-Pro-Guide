@@ -1,9 +1,9 @@
 # Root with Magisk (Short Version)
 
-This is a checklist. For the warnings and other root apps, read the [full rooting guide](rooting.md).
+For people who have done this before. First time? Use [Root the Phone](rooting.md), which explains every step.
 
 - [ ] The bootloader is [unlocked](unlock.md) and [ADB works](tools.md).
-- [ ] I have `init_boot.img` from **exactly** my build: [Download and Extract](firmware-download.md).
+- [ ] I have `init_boot.img` from **exactly** my build: [Get the file](get-init-boot.md).
 
 1. Copy the image to the phone:
 
@@ -12,7 +12,7 @@ This is a checklist. For the warnings and other root apps, read the [full rootin
    ```
 
 2. Install the latest [Magisk](https://github.com/topjohnwu/Magisk/releases) APK on the phone.
-3. In Magisk, tap **Install > Select and Patch a File** and choose `init_boot.img`.
+3. In Magisk, tap **Install > Patch firmware / image > Select from storage**, choose `init_boot.img` and tap **OK**. (Magisk 30.7 and older: **Select and Patch a File**.)
 4. Copy the new `magisk_patched-XXXXX.img` to the computer.
 5. Flash it, using its real name:
 
@@ -23,16 +23,11 @@ This is a checklist. For the warnings and other root apps, read the [full rootin
    ```
 
 6. Open Magisk and check that it is installed.
-7. [Back up your important partitions](backup-restore.md#partition-backup-after-root).
+7. [Back up your partitions](partition-backup.md).
 
-**To undo it, or if the phone bootloops,** flash the original image in bootloader mode:
+**Bootloop, or want to undo it?** [Remove Root or Fix a Bootloop](unroot.md).
 
-```bash
-fastboot flash init_boot init_boot.img
-fastboot reboot
-```
-
-**Before every system update:** [undo root first](ota-sideload.md#rooted-phones-undo-changes-first).
+**Before every system update:** [Update a Rooted Phone](update-rooted.md).
 
 ---
 

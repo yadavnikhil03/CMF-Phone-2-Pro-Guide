@@ -1,68 +1,119 @@
 # Root the Phone
 
-Rooting means patching one small file, `init_boot.img`, and flashing it.
+Rooting means patching one small file, `init_boot.img`, and flashing it. This flow uses **Magisk** and takes you from a normal phone to a rooted one.
+
+| Computer | Erases the phone | You also need |
+| :--- | :--- | :--- |
+| Needed | **Yes**, unlocking does | Your exact build number |
 
 > **Know this first**
-> - Root **voids the warranty** and needs an [unlocked bootloader](unlock.md), which erases the phone.
-> - The image must match your build **exactly**. A wrong one **will cause a bootloop**.
-> - Use **`init_boot`**, not `boot`. This phone has both, and the archive says to always prefer `init_boot`.
-> - Later updates need [one extra step](ota-sideload.md#rooted-phones-undo-changes-first).
+> - Root **voids the warranty**, and some apps may stop working.
+> - Later updates need [extra steps](update-rooted.md).
 
-## Choose a root app
+## Step 1: Unlock the bootloader
 
-Pick **one**:
+<!-- include: unlock.md -->
+Do all steps in [Unlock the Bootloader](unlock.md), then come back here. It includes setting up the computer and the backup.
+<!-- /include -->
 
-| App | Install guide |
-| :--- | :--- |
-| [Magisk](https://github.com/topjohnwu/Magisk/releases) | [Magisk](https://topjohnwu.github.io/Magisk/install.html), or our [Magisk-only page](root-magisk.md) |
-| [KernelSU](https://github.com/tiann/KernelSU) | [KernelSU](https://kernelsu.org/guide/installation.html) |
-| [KernelSU Next](https://github.com/KernelSU-Next/KernelSU-Next) | [KernelSU Next](https://kernelsu-next.github.io/webpage/pages/installation.html) |
+## Step 2: Turn USB debugging on again
 
-You don't need a special kernel. The archive says models launched after the Phone (2) support the KernelSU Next patching method.
+Unlocking erased the phone, so this setting is off again.
 
-## Steps
+1. Set up the phone, then open **Settings > About phone** and tap **Build number** 7 times.
+2. Open **Settings > System > Developer options** and turn on **USB debugging**.
+3. Connect the phone, run `adb devices`, and accept the prompt on the phone.
 
-1. **Note your build number:** Settings > About phone > tap the device banner. Ignore `IND`, `EEA` or `TUR` at the end.
-2. **Get `init_boot.img`:** download only the `-image-boot` file for that exact build and extract it. See [Download and Extract](firmware-download.md).
-3. **Copy it to the phone:**
+## Step 3: Get `init_boot.img`
 
-   ```bash
-   adb push init_boot.img /sdcard/Download/
-   ```
+<!-- include: get-init-boot.md -->
+Do all steps in [Get the init_boot.img File](get-init-boot.md), then come back here.
+<!-- /include -->
 
-4. **Patch it on the phone:**
-   - *Magisk:* **Install > Select and Patch a File**, then choose `init_boot.img`.
-   - *KernelSU or KernelSU Next:* tap **Not installed**, then choose to patch `init_boot.img`.
-5. **Copy the patched file to the computer.** Magisk names it `magisk_patched-XXXXX.img`. Keep the original `init_boot.img` too, as your way back.
-6. **Flash the patched file.** Use its real name:
+## Step 4: Copy the file to the phone
 
-   ```bash
-   adb reboot bootloader
-   fastboot flash init_boot magisk_patched-XXXXX.img
-   fastboot reboot
-   ```
-
-7. Open the root app and check that it shows as installed.
-8. **Now** [back up your important partitions](backup-restore.md#partition-backup-after-root).
-
-## Bootloop? Undo root
-
-Hold **Power + Volume Down**, let go of Power at the logo, then flash the original file:
+Open a terminal in the folder with `init_boot.img` and run:
 
 ```bash
-fastboot flash init_boot init_boot.img
+adb push init_boot.img /sdcard/Download/
+```
+
+## Step 5: Patch it with Magisk
+
+1. On the phone, install the latest [Magisk](https://github.com/topjohnwu/Magisk/releases) APK and open it.
+2. Tap **Install**, then **Patch firmware / image**.
+3. Tap **Select from storage**, choose `init_boot.img` from the **Download** folder, and tap **OK**.
+4. Wait until it says **Done!**
+
+<!-- demo: patch-magisk -->
+
+In Magisk 30.7 and older, the button is called **Select and Patch a File**.
+
+More detail: [Magisk's own install guide](https://topjohnwu.github.io/Magisk/install.html).
+
+<details>
+<summary>Use KernelSU or KernelSU Next instead</summary>
+
+Install [KernelSU](https://github.com/tiann/KernelSU) ([guide](https://kernelsu.org/guide/installation.html)) or [KernelSU Next](https://github.com/KernelSU-Next/KernelSU-Next) ([guide](https://kernelsu-next.github.io/webpage/pages/installation.html)), tap **Not installed**, then choose to patch `init_boot.img`.
+
+You don't need a special kernel. The archive says models launched after the Phone (2) support the KernelSU Next patching method. Use only **one** root app.
+
+</details>
+
+## Step 6: Copy the patched file to the computer
+
+Magisk saves it in the **Download** folder as `magisk_patched-XXXXX.img`. Copy it over USB, or run this with its **real name**:
+
+```bash
+adb pull /sdcard/Download/magisk_patched-XXXXX.img
+```
+
+## Step 7: Flash the patched file
+
+Use its real name here too:
+
+```bash
+adb reboot bootloader
+fastboot flash init_boot magisk_patched-XXXXX.img
 fastboot reboot
 ```
 
-This is also how you remove root on purpose. If the phone still won't start, see [Recovery](recovery.md).
+## Step 8: Check that root works
 
-## After rooting
+Open Magisk. If it asks for an additional setup, accept it and let the phone restart. Magisk should then show as installed.
 
-- **Updating:** [undo your changes first](ota-sideload.md#rooted-phones-undo-changes-first), update, then patch the **new** build's `init_boot.img`.
-- **Apps detect root:** see the [integrity guide](https://github.com/yashaswee-exe/AndroidGuides/wiki/Fix-integrity-and-root-detection) linked by the archive.
-- **Modules:** the archive has a [root module list](https://nothingarchive.tech/docs/projects#root-modules). Check that a module supports your phone. *CMF True Stereo*, for example, is for the CMF Phone 1.
+## Step 9: Back up your partitions
+
+Do this now, before you change anything else. It protects your IMEI, signal and fingerprint.
+
+<!-- include: partition-backup.md -->
+Do all steps in [Back Up Your Partitions](partition-backup.md).
+<!-- /include -->
+
+## Done
+
+Your phone is rooted, and you have a copy of `init_boot.img` and your partitions.
+
+**Before every system update**, follow [Update a Rooted Phone](update-rooted.md).
+
+## If it doesn't work
+
+| Problem | What to do |
+| :--- | :--- |
+| The phone keeps restarting | [Remove Root or Fix a Bootloop](unroot.md) |
+| Magisk says it isn't installed | Check that you flashed the **patched** file, and that you flashed it to `init_boot` |
+| `adb` or `fastboot` can't find the phone | [Set Up Your Computer](tools.md#if-it-doesnt-work) |
+| Apps detect root | See the [integrity guide](https://github.com/yashaswee-exe/AndroidGuides/wiki/Fix-integrity-and-root-detection) linked by the archive |
+
+## Root modules
+
+The archive has a [root module list](https://nothingarchive.tech/docs/projects#root-modules). Check that a module supports your phone. *CMF True Stereo*, for example, is for the CMF Phone 1.
+
+## Videos and short version
 
 Video help linked by the archive: [orailnoor](https://www.youtube.com/watch?v=v0i4rftKNWs), [Droidwin](https://www.youtube.com/watch?v=4T1ZHDUCBsw), [EpicDroid](https://www.youtube.com/watch?v=vXIBfyX7s-k).
+
+Done this before? Use the [Magisk short version](root-magisk.md).
 
 ---
 

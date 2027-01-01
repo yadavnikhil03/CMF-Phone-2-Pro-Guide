@@ -2,33 +2,49 @@
 
 You need this only for unlocking, rooting, flashing and other computer-based steps. A [normal update](ota-sideload.md) needs no computer.
 
-## 1. Install ADB and Fastboot
+| Computer | Erases the phone | You also need |
+| :--- | :--- | :--- |
+| Windows, macOS or Linux | No | A good USB cable |
 
-- **Windows**, in a terminal:
+## Step 1: Install ADB and Fastboot
 
-  ```cmd
-  winget install --id=Google.PlatformTools -e
-  ```
+These are the two small tools that talk to the phone.
 
-- **macOS or Linux** with Homebrew:
+**Windows:** open a terminal and run:
 
-  ```bash
-  brew install --cask android-platform-tools
-  ```
+```cmd
+winget install --id=Google.PlatformTools -e
+```
 
-- **Or by hand:** download [Android Platform Tools](https://developer.android.com/studio/releases/platform-tools), unzip it, and open a terminal in that folder. On Windows, press `Shift` + right-click in the folder and choose *Open Command Prompt/PowerShell here*.
+<details>
+<summary>macOS, Linux, or installing by hand</summary>
 
-## 2. Install the USB driver (Windows only)
+On macOS or Linux with Homebrew:
 
-Install the [Google USB driver](https://developer.android.com/studio/run/win-usb). The archive links to help for [USB](https://droidwin.com/android-usb-drivers) and [Fastboot](https://droidwin.com/how-to-install-fastboot-drivers-in-windows-11/) drivers. macOS and Linux need no driver.
+```bash
+brew install --cask android-platform-tools
+```
 
-## 3. Prepare the phone
+By hand: download [Android Platform Tools](https://developer.android.com/studio/releases/platform-tools), unzip it, and open a terminal in that folder. On Windows, press `Shift` + right-click in the folder and choose *Open Command Prompt/PowerShell here*.
 
-1. **Settings > About phone**: tap **Build number** 7 times.
-2. **Settings > System > Developer options**: turn on **USB debugging**.
-3. Only if you plan to unlock the bootloader: also turn on **OEM unlocking**.
+</details>
 
-## 4. Test the connection
+## Step 2: Install the USB driver (Windows only)
+
+Install the [Google USB driver](https://developer.android.com/studio/run/win-usb). macOS and Linux need no driver, so skip this step there.
+
+Need help? The archive links to guides for the [USB](https://droidwin.com/android-usb-drivers) and [Fastboot](https://droidwin.com/how-to-install-fastboot-drivers-in-windows-11/) drivers.
+
+## Step 3: Turn on USB debugging
+
+1. Open **Settings > About phone** and tap **Build number** 7 times.
+2. Open **Settings > System > Developer options** and turn on **USB debugging**.
+
+<!-- demo: usb-debugging -->
+
+## Step 4: Test the connection
+
+Connect the phone with the cable and run:
 
 ```bash
 adb devices
@@ -36,20 +52,34 @@ adb devices
 
 Accept the USB debugging prompt on the phone. You should see a serial number followed by `device`.
 
-To test fastboot:
+<!-- demo: allow-usb -->
+
+Now test fastboot:
 
 ```bash
 adb reboot bootloader
 fastboot devices
 ```
 
-You should see a serial number followed by `fastboot`. On Windows, Device Manager should show **Android Bootloader Interface**. To return to normal, run `fastboot reboot`.
+You should see a serial number followed by `fastboot`. On Windows, Device Manager should show **Android Bootloader Interface**.
 
-## Not detected?
+Go back to the normal system:
 
-1. Try another USB cable and another port.
-2. If it says `unauthorized`, unlock the phone, reconnect the cable and accept the prompt.
-3. On Windows, reinstall the USB driver.
+```bash
+fastboot reboot
+```
+
+## Done
+
+Both `adb devices` and `fastboot devices` show your phone.
+
+## If it doesn't work
+
+| Problem | What to do |
+| :--- | :--- |
+| The phone isn't listed | Try another USB cable and another port |
+| It says `unauthorized` | Unlock the phone, reconnect the cable and accept the prompt |
+| Still nothing on Windows | Install the USB driver again |
 
 ---
 
